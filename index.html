@@ -71,7 +71,6 @@
       z-index: 2;
     }
 
-    /* Header de Transmissão */
     header {
       position: sticky;
       top: 0;
@@ -203,7 +202,6 @@
       color: var(--gold);
     }
 
-    /* Layout Principal */
     main {
       max-width: 1320px;
       margin: 14px auto 0;
@@ -221,7 +219,6 @@
       }
     }
 
-    /* Modo Foco de Live */
     body.live-mode main {
       grid-template-columns: 1fr;
       max-width: 780px;
@@ -241,7 +238,6 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
     }
 
-    /* Palco de Sorteio */
     .stage-card {
       background: linear-gradient(180deg, #53121e 0%, #2d0910 100%);
       border: 2px solid var(--border-strong);
@@ -295,7 +291,6 @@
 
     .input-box:focus { border-color: var(--gold); }
 
-    /* Visor de Palco */
     .visor {
       position: relative;
       background: radial-gradient(circle at center, #781c2c 0%, #21050a 100%);
@@ -309,15 +304,15 @@
     }
 
     body.live-mode .visor {
-      padding: 38px 18px;
+      padding: 40px 18px;
     }
 
     .visor::before {
       content: "";
       position: absolute;
       inset: -55%;
-      background: conic-gradient(from 0deg, transparent 0%, rgba(250, 204, 21, 0.2) 25%, transparent 50%);
-      animation: rotateGlow 5.5s linear infinite;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(250, 204, 21, 0.22) 25%, transparent 50%);
+      animation: rotateGlow 5s linear infinite;
       pointer-events: none;
     }
 
@@ -327,7 +322,7 @@
 
     .visor.spinning {
       border-color: var(--gold);
-      box-shadow: 0 0 36px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 38px rgba(250, 204, 21, 0.48);
     }
 
     .visor.pulse-pop {
@@ -336,7 +331,7 @@
 
     @keyframes popScale {
       0% { transform: scale(0.92); }
-      60% { transform: scale(1.04); }
+      60% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
 
@@ -354,7 +349,7 @@
     .visor-number {
       position: relative;
       z-index: 1;
-      font-size: clamp(4rem, 17vw, 6.2rem);
+      font-size: clamp(4.2rem, 18vw, 6.4rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.04em;
@@ -381,10 +376,20 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
+    .visor-chance {
+      position: relative;
+      z-index: 1;
+      font-size: 0.74rem;
+      color: #fde68a;
+      font-weight: 700;
+      margin-top: 4px;
+      min-height: 1.1em;
+    }
+
     .visor.winner {
       border-color: #34d399;
       background: radial-gradient(circle at center, #0d5c3a 0%, #1c060b 100%);
-      box-shadow: 0 0 42px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 45px rgba(16, 185, 129, 0.55);
     }
 
     .visor.winner .visor-number {
@@ -411,7 +416,6 @@
     .btn-draw:active { transform: scale(0.97); }
     .btn-draw:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Barra Fixa Mobile */
     .mobile-bar {
       position: fixed;
       bottom: 0;
@@ -430,7 +434,6 @@
       .mobile-bar { display: none; }
     }
 
-    /* Auditoria */
     .audit-box {
       margin-top: 12px;
       background: rgba(22, 4, 8, 0.62);
@@ -446,6 +449,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 4px;
+      flex-wrap: wrap;
     }
 
     .hash-text {
@@ -485,7 +489,6 @@
       color: var(--text-muted);
     }
 
-    /* Urna */
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -672,7 +675,6 @@
       background: linear-gradient(90deg, var(--gold), var(--rose));
     }
 
-    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -761,7 +763,7 @@
 
     textarea.code-area {
       width: 100%;
-      min-height: 160px;
+      min-height: 170px;
       background: rgba(22, 4, 8, 0.75);
       color: var(--text);
       border: 1px solid var(--border);
@@ -786,7 +788,7 @@
           <div class="brand-title">Rifa • Lindo Kit de Presentes</div>
           <div class="live-pill-row">
             <span class="badge-live"><span class="dot-live"></span> AO VIVO</span>
-            <span class="badge-date">Sorteio • 30/11 • SHA-256</span>
+            <span class="badge-date">30/11 • CSPRNG + SHA-256</span>
           </div>
         </div>
       </div>
@@ -803,7 +805,6 @@
   </header>
 
   <main>
-    <!-- PALCO PRINCIPAL DE SORTEIO -->
     <div>
       <section class="card stage-card">
         <div class="prize-banner">
@@ -818,21 +819,22 @@
           <div class="visor-label" id="visorStatus">URNA AUDITADA PRONTA PARA LIVE</div>
           <div class="visor-number" id="visorNumber">--</div>
           <div class="visor-name" id="visorName">Toque em Sortear para iniciar</div>
+          <div class="visor-chance" id="visorChance"></div>
         </div>
 
         <button class="btn-draw" id="btnDrawDesktop" onclick="startDraw()">🎲 SORTEAR GANHADOR(A)</button>
 
         <div class="stats-grid">
           <div class="stat-pill">
-            <div class="stat-val" id="statActive">37</div>
+            <div class="stat-val" id="statActive">42</div>
             <div class="stat-lbl">Na Urna</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statEmpty">63</div>
+            <div class="stat-val" id="statEmpty">58</div>
             <div class="stat-lbl">Vazios Fora</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statProb">2,70%</div>
+            <div class="stat-val" id="statProb">2,38%</div>
             <div class="stat-lbl">Chance / Cota</div>
           </div>
         </div>
@@ -853,7 +855,7 @@
         <details class="panel-acc" open>
           <summary>
             <span>📊 Ranking & Probabilidade por Pessoa</span>
-            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">15 pessoas</span>
+            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">16 pessoas</span>
           </summary>
           <div class="acc-body" id="rankingList"></div>
         </details>
@@ -870,17 +872,16 @@
       </div>
     </div>
 
-    <!-- URNA TRANSPARENTE -->
     <section class="card urna-section">
       <div class="section-head">
         <div class="section-title">🎟️ Conferência Transparente da Urna</div>
         <div class="tabs">
-          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">37</span>)</button>
+          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">42</span>)</button>
           <button class="tab-btn" id="tabMap" onclick="setViewMode('map')">Mapa 01–100</button>
         </div>
       </div>
 
-      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Ronaldo, 59)..." oninput="renderTickets()" />
+      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Lucas, Marta, 18)..." oninput="renderTickets()" />
 
       <div class="participant-chips" id="participantChips"></div>
 
@@ -894,7 +895,6 @@
     <button class="btn-draw" id="btnDrawMobile" onclick="startDraw()">🎲 SORTEAR GANHADOR(A)</button>
   </div>
 
-  <!-- MODAL VENCEDOR -->
   <div class="modal-backdrop" id="winnerModal">
     <div class="modal">
       <div style="text-align:center;">
@@ -923,7 +923,6 @@
     </div>
   </div>
 
-  <!-- MODAL AUDITORIA SHA-256 -->
   <div class="modal-backdrop" id="verifyModal">
     <div class="modal">
       <div class="section-title">🛡️ Verificador Independente SHA-256</div>
@@ -939,16 +938,17 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR LISTA -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
       <div class="section-title">✏️ Editar Lista de Bilhetes (01 a 100)</div>
       <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
-        Linhas sem nome após o traço são ignoradas automaticamente na urna.
+        Alterações ficam salvas no navegador. Você também pode baixar o <strong>index.html</strong> já atualizado para subir no GitHub.
       </p>
       <textarea id="editInput" class="code-area"></textarea>
       <div class="modal-actions">
-        <button class="btn-primary" onclick="saveEditedList()">Salvar e Atualizar Urna</button>
+        <button class="btn-primary" onclick="saveEditedList()">Salvar na Urna</button>
+        <button class="btn-gold" onclick="downloadUpdatedHtml()">⬇️ Baixar index.html p/ GitHub</button>
+        <button class="btn-secondary" onclick="restoreDefaultList()">Restaurar Lista Padrão</button>
         <button class="btn-secondary" onclick="closeModal('editModal')">Cancelar</button>
       </div>
     </div>
@@ -1056,7 +1056,18 @@
 99 - RONALDO
 100 - RONALDO`;
 
-    let rawText = RAW_DEFAULT_LIST;
+    const STORAGE_LIST_KEY = 'rifa_custom_list_v1';
+
+    function getInitialListText() {
+      try {
+        const saved = localStorage.getItem(STORAGE_LIST_KEY);
+        return saved && saved.trim().length > 0 ? saved : RAW_DEFAULT_LIST;
+      } catch (_) {
+        return RAW_DEFAULT_LIST;
+      }
+    }
+
+    let rawText = getInitialListText();
     let allSlots = [];
     let activeTickets = [];
     let wonNumbers = new Set();
@@ -1276,9 +1287,10 @@
         document.getElementById('filterInfo').textContent =
           `Filtro: ${selectedParticipant} — ${count} cota(s) ativa(s) (${pct}% de chance)`;
       } else {
+        const emptyCount = allSlots.filter(s => !s.sold).length;
         document.getElementById('filterInfo').textContent =
           viewMode === 'map'
-            ? 'Exibindo tabuleiro 01–100 (63 números vazios fora do sorteio)'
+            ? `Exibindo tabuleiro 01–100 (${emptyCount} números vazios fora do sorteio)`
             : 'Exibindo apenas os números vendidos e validados na urna';
       }
 
@@ -1325,8 +1337,10 @@
       const vStatus = document.getElementById('visorStatus');
       const vNum = document.getElementById('visorNumber');
       const vName = document.getElementById('visorName');
+      const vChance = document.getElementById('visorChance');
       visor.classList.remove('winner');
       visor.classList.add('spinning');
+      vChance.textContent = '';
 
       if (useCountdown) {
         for (let c = 3; c >= 1; c--) {
@@ -1336,33 +1350,35 @@
           visor.classList.remove('pulse-pop');
           void visor.offsetWidth;
           visor.classList.add('pulse-pop');
-          playTone(c === 1 ? 587.33 : 440, 0.2, 'sine', 0.13);
+          playTone(c === 1 ? 587.33 : 440, 0.22, 'sine', 0.14);
           if (navigator.vibrate) navigator.vibrate(55);
           await sleep(1050);
         }
         vStatus.textContent = 'INICIANDO ROLETA...';
         vNum.textContent = '••';
         vName.textContent = 'Validando entropia CSPRNG...';
-        await sleep(500);
+        await sleep(550);
       }
 
-      vStatus.textContent = 'SORTEANDO ENTRE OS BILHETES DA URNA...';
-      const steps = 44;
+      vStatus.textContent = `SORTEANDO ENTRE OS ${activeTickets.length} BILHETES DA URNA...`;
+      const steps = 46;
       for (let i = 0; i < steps; i++) {
         const rnd = activeTickets[Math.floor(Math.random() * activeTickets.length)];
         vNum.textContent = rnd.code;
         vName.textContent = rnd.owner;
-        playTone(260 + i * 11, 0.05, 'triangle', 0.06);
+        playTone(260 + i * 11, 0.05, 'triangle', 0.065);
         if (navigator.vibrate && i % 4 === 0) navigator.vibrate(25);
-        const delay = i < 24 ? 55 + i * 2 : 105 + Math.pow((i - 24), 1.48) * 9;
+        const delay = i < 24 ? 55 + i * 2 : 108 + Math.pow((i - 24), 1.5) * 9.5;
         await sleep(delay);
       }
 
-      await sleep(340);
+      await sleep(360);
 
       const prize = document.getElementById('prizeInput').value.trim() || 'Lindo Kit de Presentes';
       const drawResult = secureRandomIndex(activeTickets.length);
       const winner = activeTickets[drawResult.index];
+      const winnerCotas = activeTickets.filter(t => t.owner === winner.owner).length;
+      const winnerPct = ((winnerCotas / activeTickets.length) * 100).toFixed(2).replace('.', ',');
       const timestampISO = new Date().toISOString();
 
       const payloadToSign = JSON.stringify({
@@ -1395,9 +1411,10 @@
       history.unshift(lastAuditRecord);
 
       visor.classList.remove('spinning');
-      vStatus.textContent = '🎉 BILHETE SORTEADO!';
+      vStatus.textContent = '🎉 BILHETE SORTEADO AO VIVO!';
       vNum.textContent = winner.code;
       vName.textContent = winner.owner;
+      vChance.textContent = `${winnerCotas} cota(s) na urna (${winnerPct}% de chance)`;
       visor.classList.add('winner', 'pulse-pop');
 
       playFanfare();
@@ -1405,7 +1422,7 @@
       launchCelebration();
 
       await updateUI();
-      await sleep(800);
+      await sleep(950);
       openWinnerModal(lastAuditRecord);
 
       isDrawing = false;
@@ -1449,15 +1466,15 @@
       ctx.fillStyle = '#facc15';
       ctx.font = '900 34px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('✨ RESULTADO OFICIAL DA RIFA ✨', 540, 95);
+      ctx.fillText('✨ RESULTADO OFICIAL DA RIFA • AO VIVO ✨', 540, 95);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 44px sans-serif';
+      ctx.font = '800 42px sans-serif';
       ctx.fillText(rec.premio.slice(0, 38), 540, 160);
 
       ctx.fillStyle = '#fde68a';
       ctx.font = '700 28px sans-serif';
-      ctx.fillText('Sorteio em 30/11 • Urna com ' + rec.totalBilhetesNaUrna + ' bilhetes', 540, 215);
+      ctx.fillText('Sorteio em 30/11 • Urna auditada (' + rec.totalBilhetesNaUrna + ' bilhetes)', 540, 215);
 
       const boxX = 90, boxY = 260, boxW = 900, boxH = 440;
       ctx.save();
@@ -1574,7 +1591,7 @@
 
     function buildReceiptText(rec) {
       return [
-        `🎉 *RESULTADO OFICIAL DA RIFA!*`,
+        `🎉 *RESULTADO OFICIAL DA RIFA (AO VIVO)!*`,
         `🎁 *Prêmio:* ${rec.premio}`,
         `🎟️ *Número Sorteado:* ${rec.numeroSorteado}`,
         `🏆 *Ganhador(a):* ${rec.ganhador}`,
@@ -1664,10 +1681,37 @@
 
     function saveEditedList() {
       rawText = document.getElementById('editInput').value;
+      try { localStorage.setItem(STORAGE_LIST_KEY, rawText); } catch (_) {}
       wonNumbers.clear();
+      selectedParticipant = 'ALL';
       parseList(rawText);
       updateUI();
       closeModal('editModal');
+    }
+
+    function restoreDefaultList() {
+      rawText = RAW_DEFAULT_LIST;
+      try { localStorage.removeItem(STORAGE_LIST_KEY); } catch (_) {}
+      document.getElementById('editInput').value = rawText;
+      wonNumbers.clear();
+      selectedParticipant = 'ALL';
+      parseList(rawText);
+      updateUI();
+    }
+
+    function downloadUpdatedHtml() {
+      const currentList = document.getElementById('editInput').value;
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
+        /const RAW_DEFAULT_LIST = `[\s\S]*?`;/,
+        'const RAW_DEFAULT_LIST = `' + currentList.replace(/`/g, '\\`') + '`;'
+      );
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function toggleCountdown() {
@@ -1694,6 +1738,7 @@
       document.getElementById('visorStatus').textContent = 'URNA AUDITADA PRONTA PARA LIVE';
       document.getElementById('visorNumber').textContent = '--';
       document.getElementById('visorName').textContent = 'Toque em Sortear para iniciar';
+      document.getElementById('visorChance').textContent = '';
       parseList(rawText);
       updateUI();
     }
@@ -1738,7 +1783,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       const colors = ['#facc15', '#10b981', '#fb7185', '#38bdf8', '#ffffff'];
-      const pieces = Array.from({ length: 140 }, () => ({
+      const pieces = Array.from({ length: 145 }, () => ({
         x: canvas.width * (0.15 + Math.random() * 0.7),
         y: canvas.height * 0.35,
         r: 5 + Math.random() * 6,
