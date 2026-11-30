@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07090f" />
+  <meta name="theme-color" content="#131c31" />
   <title>Sorteador Digital Auditável</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e1320;
-      --surface-2: #141c2f;
-      --surface-3: #1b253d;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
+      --bg: #121a2d;
+      --surface: #1b2640;
+      --surface-2: #243354;
+      --surface-3: #2e416b;
+      --border: rgba(203, 213, 225, 0.24);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --success: #10b981;
@@ -34,7 +34,7 @@
     html, body {
       width: 100%;
       overflow-x: hidden;
-      background: radial-gradient(circle at 20% 0%, #0f1930 0%, var(--bg) 55%);
+      background: radial-gradient(circle at 20% 0%, #23355c 0%, var(--bg) 62%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.45;
@@ -55,7 +55,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(7, 9, 15, 0.86);
+      background: rgba(22, 32, 54, 0.92);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
     }
@@ -85,7 +85,7 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      color: #040711;
+      color: #061021;
       flex-shrink: 0;
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
     }
@@ -101,19 +101,19 @@
 
     .brand-sub {
       font-size: 0.72rem;
-      color: var(--success);
+      color: #34d399;
       display: flex;
       align-items: center;
       gap: 5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .dot-live {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
       animation: pulse 1.8s infinite;
     }
 
@@ -145,7 +145,7 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -156,9 +156,9 @@
 
     .btn-chip:hover { border-color: var(--border-strong); background: var(--surface-3); }
     .btn-chip.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.22);
       border-color: var(--accent);
-      color: var(--accent);
+      color: #7dd3fc;
     }
 
     /* Main Layout */
@@ -189,9 +189,9 @@
 
     /* Stage / Palco */
     .stage-card {
-      background: linear-gradient(180deg, rgba(20, 28, 47, 0.95), rgba(14, 19, 32, 0.98));
+      background: linear-gradient(180deg, rgba(36, 51, 84, 0.96), rgba(24, 35, 59, 0.98));
       border-color: var(--border-strong);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
     .prize-row {
@@ -203,7 +203,7 @@
     .input-box {
       width: 100%;
       min-height: 40px;
-      background: var(--bg);
+      background: #141e33;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
@@ -216,40 +216,40 @@
 
     .visor {
       position: relative;
-      background: radial-gradient(circle at center, #13213c 0%, #070b14 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: radial-gradient(circle at center, #253b68 0%, #15213b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 16px;
-      padding: 20px 12px;
+      padding: 22px 12px;
       text-align: center;
       overflow: hidden;
       margin-bottom: 12px;
     }
 
     .visor-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--accent);
-      font-weight: 700;
+      color: #7dd3fc;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
     .visor-number {
-      font-size: clamp(3.4rem, 15vw, 5.2rem);
+      font-size: clamp(3.5rem, 15vw, 5.2rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #ffffff 20%, #38bdf8 100%);
+      background: linear-gradient(180deg, #ffffff 25%, #7dd3fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-variant-numeric: tabular-nums;
-      margin: 4px 0;
+      margin: 6px 0;
     }
 
     .visor-name {
       font-size: clamp(1rem, 4.2vw, 1.35rem);
       font-weight: 800;
-      color: #f8fafc;
+      color: #ffffff;
       min-height: 1.6em;
       display: flex;
       align-items: center;
@@ -259,12 +259,12 @@
     }
 
     .visor.winner {
-      border-color: var(--success);
+      border-color: #34d399;
       box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
     }
 
     .visor.winner .visor-number {
-      background: linear-gradient(180deg, #ffffff 15%, #10b981 100%);
+      background: linear-gradient(180deg, #ffffff 15%, #34d399 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -294,7 +294,7 @@
       left: 0;
       right: 0;
       z-index: 45;
-      background: rgba(7, 9, 15, 0.92);
+      background: rgba(22, 32, 54, 0.95);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-strong);
       padding: 10px 12px calc(10px + var(--safe-bottom));
@@ -309,7 +309,7 @@
     /* Audit Hash Box */
     .audit-box {
       margin-top: 12px;
-      background: var(--bg);
+      background: #141e33;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
@@ -327,9 +327,9 @@
     .hash-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.7rem;
-      color: var(--text-muted);
+      color: #e2e8f0;
       word-break: break-all;
-      background: var(--surface);
+      background: #1c2944;
       padding: 6px 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -354,7 +354,7 @@
     .stat-val {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--accent);
+      color: #7dd3fc;
     }
 
     .stat-lbl {
@@ -379,7 +379,7 @@
 
     .tabs {
       display: flex;
-      background: var(--bg);
+      background: #141e33;
       padding: 3px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -399,7 +399,7 @@
 
     .tab-btn.active {
       background: var(--surface-3);
-      color: var(--accent);
+      color: #7dd3fc;
     }
 
     .participant-chips {
@@ -419,14 +419,14 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .p-chip.active {
-      background: var(--accent);
-      color: #050811;
-      border-color: var(--accent);
+      background: #38bdf8;
+      color: #061021;
+      border-color: #38bdf8;
       font-weight: 800;
     }
 
@@ -463,13 +463,13 @@
     .ticket-num {
       font-size: 1.05rem;
       font-weight: 900;
-      color: var(--accent);
+      color: #7dd3fc;
       font-variant-numeric: tabular-nums;
     }
 
     .ticket-owner {
       font-size: 0.67rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -478,8 +478,8 @@
     }
 
     .ticket.empty {
-      opacity: 0.34;
-      background: var(--bg);
+      opacity: 0.42;
+      background: #152036;
       border-style: dashed;
     }
 
@@ -490,17 +490,17 @@
 
     .ticket.highlight {
       border-color: var(--warning);
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(245, 158, 11, 0.24);
       transform: scale(1.04);
     }
 
     .ticket.won {
-      border-color: var(--success);
-      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.25);
       box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
     }
 
-    .ticket.won .ticket-num { color: var(--success); }
+    .ticket.won .ticket-num { color: #34d399; }
 
     /* Accordion / Secondary panels */
     details.panel-acc {
@@ -533,14 +533,14 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.12);
       font-size: 0.8rem;
     }
 
     .bar-bg {
       flex: 1;
       height: 7px;
-      background: var(--bg);
+      background: #141e33;
       border-radius: 999px;
       overflow: hidden;
       max-width: 110px;
@@ -556,7 +556,7 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(2, 6, 17, 0.82);
+      background: rgba(9, 14, 26, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -575,7 +575,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .modal-actions {
@@ -593,8 +593,8 @@
       min-height: 44px;
       border: none;
       border-radius: 12px;
-      background: var(--success);
-      color: #03150e;
+      background: #10b981;
+      color: #041810;
       font-weight: 800;
       font-size: 0.84rem;
       cursor: pointer;
@@ -616,7 +616,7 @@
     textarea.code-area {
       width: 100%;
       min-height: 160px;
-      background: var(--bg);
+      background: #141e33;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -702,7 +702,7 @@
       <details class="panel-acc" open>
         <summary>
           <span>📊 Ranking & Probabilidade por Pessoa</span>
-          <span id="participantCountBadge" style="color:var(--accent);font-size:0.78rem;">15 pessoas</span>
+          <span id="participantCountBadge" style="color:#7dd3fc;font-size:0.78rem;">15 pessoas</span>
         </summary>
         <div class="acc-body" id="rankingList"></div>
       </details>
@@ -711,7 +711,7 @@
       <details class="panel-acc" open>
         <summary>
           <span>🏆 Histórico de Ganhadores</span>
-          <span id="historyCountBadge" style="color:var(--success);font-size:0.78rem;">0 sorteados</span>
+          <span id="historyCountBadge" style="color:#34d399;font-size:0.78rem;">0 sorteados</span>
         </summary>
         <div class="acc-body" id="historyList">
           <p style="font-size:0.8rem;color:var(--text-muted);padding-top:10px;">Nenhum sorteio realizado ainda nesta sessão.</p>
@@ -733,7 +733,7 @@
 
       <div class="participant-chips" id="participantChips"></div>
 
-      <div id="filterInfo" style="font-size:0.76rem;color:var(--accent);margin-bottom:8px;font-weight:600;"></div>
+      <div id="filterInfo" style="font-size:0.76rem;color:#7dd3fc;margin-bottom:8px;font-weight:700;"></div>
 
       <div class="tickets-grid" id="ticketsGrid"></div>
     </section>
@@ -748,9 +748,9 @@
   <div class="modal-backdrop" id="winnerModal">
     <div class="modal">
       <div style="text-align:center;">
-        <div style="font-size:0.75rem;color:var(--success);font-weight:800;letter-spacing:0.1em;">✅ RESULTADO AUDITADO</div>
+        <div style="font-size:0.75rem;color:#34d399;font-weight:800;letter-spacing:0.1em;">✅ RESULTADO AUDITADO</div>
         <div id="mPrize" style="font-size:0.9rem;color:var(--text-muted);margin-top:2px;"></div>
-        <div id="mNumber" style="font-size:3.6rem;font-weight:900;color:var(--success);line-height:1.05;margin:6px 0;">00</div>
+        <div id="mNumber" style="font-size:3.6rem;font-weight:900;color:#34d399;line-height:1.05;margin:6px 0;">00</div>
         <div id="mWinner" style="font-size:1.3rem;font-weight:800;">NOME</div>
       </div>
 
@@ -769,7 +769,7 @@
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
         <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;font-weight:700;">Próxima rodada (se houver 2º/3º prêmio):</div>
         <div class="modal-actions" style="margin-top:0;">
-          <button class="btn-secondary" style="border-color:var(--warning);color:var(--warning);" onclick="removeCurrentTicket()">Remover só este bilhete</button>
+          <button class="btn-secondary" style="border-color:var(--warning);color:#fbbf24;" onclick="removeCurrentTicket()">Remover só este bilhete</button>
           <button class="btn-secondary" onclick="closeModal('winnerModal')">Manter bilhete na urna</button>
         </div>
       </div>
@@ -923,7 +923,6 @@
     let lastAuditRecord = null;
     let audioCtx = null;
 
-    // Wake Lock para manter tela ligada no celular
     async function requestWakeLock() {
       try {
         if ('wakeLock' in navigator) {
@@ -964,7 +963,6 @@
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    // CSPRNG sem viés de módulo (Rejection Sampling 32-bit)
     function secureRandomIndex(max) {
       const range = 0x100000000;
       const limit = range - (range % max);
@@ -981,7 +979,7 @@
       };
     }
 
-    function playTone(freq, duration = 0.06, type = 'sine', gainVal = 0.08) {
+    function playTone(freq, duration = 0.07, type = 'sine', gainVal = 0.08) {
       if (!useSound) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1001,7 +999,7 @@
 
     function playFanfare() {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.28, 'triangle', 0.14), i * 95);
+        setTimeout(() => playTone(f, 0.3, 'triangle', 0.14), i * 110);
       });
     }
 
@@ -1105,7 +1103,7 @@
         ].join(' ');
 
         return `
-          <div class="${classes}" style="${isDimmed ? 'opacity:0.22;' : ''}">
+          <div class="${classes}" style="${isDimmed ? 'opacity:0.25;' : ''}">
             <div class="ticket-num">${slot.code}</div>
             <div class="ticket-owner">${slot.sold ? slot.owner : 'VAZIO'}</div>
           </div>
@@ -1135,27 +1133,36 @@
       const vName = document.getElementById('visorName');
       visor.classList.remove('winner');
 
+      // Contagem regressiva mais cadenciada (3... 2... 1...)
       if (useCountdown) {
         for (let c = 3; c >= 1; c--) {
           vStatus.textContent = 'CONTAGEM REGRESSIVA';
           vNum.textContent = c;
-          vName.textContent = 'Preparando entropia criptográfica...';
-          playTone(440, 0.12, 'sine', 0.1);
-          if (navigator.vibrate) navigator.vibrate(40);
-          await sleep(650);
+          vName.textContent = 'Preparando sorteio na urna...';
+          playTone(c === 1 ? 587.33 : 440, 0.18, 'sine', 0.12);
+          if (navigator.vibrate) navigator.vibrate(50);
+          await sleep(1050);
         }
+        vStatus.textContent = 'INICIANDO SORTEIO...';
+        vNum.textContent = '••';
+        vName.textContent = 'Validando entropia CSPRNG...';
+        await sleep(550);
       }
 
+      // Roleta mais longa e desacelerando aos poucos
       vStatus.textContent = 'EMBARALHANDO URNA AUDITADA...';
-      const steps = 26;
+      const steps = 42;
       for (let i = 0; i < steps; i++) {
         const rnd = activeTickets[Math.floor(Math.random() * activeTickets.length)];
         vNum.textContent = rnd.code;
         vName.textContent = rnd.owner;
-        playTone(280 + i * 16, 0.04, 'triangle', 0.06);
-        if (navigator.vibrate && i % 3 === 0) navigator.vibrate(20);
-        await sleep(35 + i * 4);
+        playTone(260 + i * 11, 0.05, 'triangle', 0.06);
+        if (navigator.vibrate && i % 4 === 0) navigator.vibrate(25);
+        const delay = i < 24 ? 55 + i * 2 : 105 + Math.pow((i - 24), 1.45) * 9;
+        await sleep(delay);
       }
+
+      await sleep(320);
 
       // Extração Oficial Criptográfica
       const prize = document.getElementById('prizeInput').value.trim() || 'Prêmio Principal';
@@ -1202,6 +1209,7 @@
       launchConfetti();
 
       await updateUI();
+      await sleep(550);
       openWinnerModal(lastAuditRecord);
 
       isDrawing = false;
@@ -1247,7 +1255,7 @@
       el.innerHTML = history.map((h, i) => `
         <div class="rank-row">
           <div>
-            <div style="font-weight:800;color:var(--success);">#${h.numeroSorteado} — ${h.ganhador}</div>
+            <div style="font-weight:800;color:#34d399;">#${h.numeroSorteado} — ${h.ganhador}</div>
             <div style="font-size:0.7rem;color:var(--text-muted);">${h.premio} • SHA: ${h.sha256Final.slice(0, 16)}...</div>
           </div>
           <button class="btn-chip" style="min-height:30px;font-size:0.7rem;" onclick='openWinnerModal(history[${i}])'>Ver</button>
@@ -1298,8 +1306,8 @@
       const ctx = canvas.getContext('2d');
 
       const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-      grad.addColorStop(0, '#070b14');
-      grad.addColorStop(1, '#132240');
+      grad.addColorStop(0, '#131d33');
+      grad.addColorStop(1, '#233863');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1080);
 
@@ -1307,16 +1315,16 @@
       ctx.lineWidth = 8;
       ctx.strokeRect(44, 44, 992, 992);
 
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#7dd3fc';
       ctx.font = 'bold 34px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('SORTEIO DIGITAL AUDITÁVEL', 540, 140);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#cbd5e1';
       ctx.font = 'bold 38px sans-serif';
       ctx.fillText(lastAuditRecord.premio.toUpperCase(), 540, 220);
 
-      ctx.fillStyle = '#10b981';
+      ctx.fillStyle = '#34d399';
       ctx.font = '900 280px sans-serif';
       ctx.fillText(lastAuditRecord.numeroSorteado, 540, 530);
 
@@ -1324,7 +1332,7 @@
       ctx.font = '800 54px sans-serif';
       ctx.fillText(lastAuditRecord.ganhador, 540, 650);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#cbd5e1';
       ctx.font = '26px monospace';
       ctx.fillText(`UTC: ${lastAuditRecord.dataHoraUTC}`, 540, 770);
       ctx.fillText(`SHA-256: ${lastAuditRecord.sha256Final.slice(0, 32)}...`, 540, 825);
@@ -1357,14 +1365,14 @@
           timestampISO: obj.dataHoraUTC
         }));
         if (recomputed === obj.sha256Final) {
-          resEl.style.color = 'var(--success)';
+          resEl.style.color = '#34d399';
           resEl.textContent = '✅ ASSINATURA AUTÊNTICA! O hash SHA-256 bate 100% com os dados do sorteio.';
         } else {
-          resEl.style.color = 'var(--danger)';
+          resEl.style.color = '#f87171';
           resEl.textContent = '❌ ALERTA: O hash não corresponde aos dados informados.';
         }
       } catch (e) {
-        resEl.style.color = 'var(--warning)';
+        resEl.style.color = '#fbbf24';
         resEl.textContent = '⚠️ JSON inválido. Cole o texto completo gerado pelo botão Copiar JSON Auditoria.';
       }
     }
