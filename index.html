@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#3b0d14">
@@ -773,9 +774,9 @@
       margin-top: 8px;
     }
   </style>
-<style>.vue-notification-group{display:block;position:fixed;z-index:5000}.vue-notification-wrapper{display:block;overflow:hidden;width:100%;margin:0;padding:0}.notification-title{font-weight:600}.vue-notification-template{display:block;box-sizing:border-box;background:#fff;text-align:left}.vue-notification{display:block;box-sizing:border-box;text-align:left;font-size:12px;padding:10px;margin:0 5px 5px;color:#fff;background:#44a4fc;border-left:5px solid #187FE7}.vue-notification.warn{background:#ffb648;border-left-color:#f48a06}.vue-notification.error{background:#e54d42;border-left-color:#b82e24}.vue-notification.success{background:#68cd86;border-left-color:#42a85f}.vn-fade-enter-active,.vn-fade-leave-active,.vn-fade-move{transition:all .5s}.vn-fade-enter-from,.vn-fade-leave-to{opacity:0}</style><style>.vue-notification-group{display:block;position:fixed;z-index:5000}.vue-notification-wrapper{display:block;overflow:hidden;width:100%;margin:0;padding:0}.notification-title{font-weight:600}.vue-notification-template{display:block;box-sizing:border-box;background:#fff;text-align:left}.vue-notification{display:block;box-sizing:border-box;text-align:left;font-size:12px;padding:10px;margin:0 5px 5px;color:#fff;background:#44a4fc;border-left:5px solid #187FE7}.vue-notification.warn{background:#ffb648;border-left-color:#f48a06}.vue-notification.error{background:#e54d42;border-left-color:#b82e24}.vue-notification.success{background:#68cd86;border-left-color:#42a85f}.vn-fade-enter-active,.vn-fade-leave-active,.vn-fade-move{transition:all .5s}.vn-fade-enter-from,.vn-fade-leave-to{opacity:0}</style><style>.vue-notification-group{display:block;position:fixed;z-index:5000}.vue-notification-wrapper{display:block;overflow:hidden;width:100%;margin:0;padding:0}.notification-title{font-weight:600}.vue-notification-template{display:block;box-sizing:border-box;background:#fff;text-align:left}.vue-notification{display:block;box-sizing:border-box;text-align:left;font-size:12px;padding:10px;margin:0 5px 5px;color:#fff;background:#44a4fc;border-left:5px solid #187FE7}.vue-notification.warn{background:#ffb648;border-left-color:#f48a06}.vue-notification.error{background:#e54d42;border-left-color:#b82e24}.vue-notification.success{background:#68cd86;border-left-color:#42a85f}.vn-fade-enter-active,.vn-fade-leave-active,.vn-fade-move{transition:all .5s}.vn-fade-enter-from,.vn-fade-leave-to{opacity:0}</style><link type="text/css" rel="stylesheet" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"><link type="text/css" rel="stylesheet" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"></head>
+</head>
 <body>
-  <canvas id="bgParticles" width="1536" height="695"></canvas>
+  <canvas id="bgParticles"></canvas>
   <canvas id="confettiCanvas"></canvas>
   <input type="file" id="prizePhotoInput" accept="image/*" style="display:none" onchange="handlePrizePhoto(event)">
 
@@ -807,7 +808,7 @@
     <div>
       <section class="card stage-card">
         <div class="prize-banner">
-          <div class="prize-thumb" id="prizeThumb" title="Toque para anexar a foto da cesta" onclick="document.getElementById('prizePhotoInput').click()"><img src="cesta.jpg" alt="Prêmio"></div>
+          <div class="prize-thumb" id="prizeThumb" title="Toque para anexar a foto da cesta" onclick="document.getElementById('prizePhotoInput').click()">🎁</div>
           <div style="flex:1;min-width:0;">
             <div style="font-size:0.68rem;color:var(--gold);font-weight:800;margin-bottom:3px;">PRÊMIO EM DISPUTA (toque na foto p/ trocar)</div>
             <input id="prizeInput" class="input-box" type="text" value="Lindo Kit de Presentes (Natura + Toalhas)" placeholder="Nome do prêmio">
@@ -825,15 +826,15 @@
 
         <div class="stats-grid">
           <div class="stat-pill">
-            <div class="stat-val" id="statActive">42</div>
+            <div class="stat-val" id="statActive">0</div>
             <div class="stat-lbl">Na Urna</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statEmpty">58</div>
+            <div class="stat-val" id="statEmpty">0</div>
             <div class="stat-lbl">Vazios Fora</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statProb">2,38%</div>
+            <div class="stat-val" id="statProb">0%</div>
             <div class="stat-lbl">Chance / Cota</div>
           </div>
         </div>
@@ -846,185 +847,25 @@
               <button class="btn-chip" style="min-height:28px;padding:2px 8px;font-size:0.7rem;" onclick="resetSession()">Resetar</button>
             </div>
           </div>
-          <div class="hash-text" id="preHashDisplay">454974f161a071b2557d543a0584c2a224b4dd7506ad652ca02fb1cafb3ce47b</div>
+          <div class="hash-text" id="preHashDisplay">Calculando...</div>
         </div>
       </section>
 
       <div class="secondary-panels">
-        <details class="panel-acc" open="">
+        <details class="panel-acc" open>
           <summary>
             <span>📊 Ranking &amp; Probabilidade por Pessoa</span>
-            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">20 participantes</span>
+            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">0 participantes</span>
           </summary>
-          <div class="acc-body" id="rankingList">
-          <div class="rank-row" onclick="selectParticipant('ALBERI')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ALBERI</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">5 bilhete(s) • 11,90%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('RONALDO')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RONALDO</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">5 bilhete(s) • 11,90%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('TERESINHA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">TERESINHA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">5 bilhete(s) • 11,90%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('ADEMIR')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ADEMIR</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">4 bilhete(s) • 9,52%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('LUCAS')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LUCAS</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">3 bilhete(s) • 7,14%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('DAIANA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DAIANA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">2 bilhete(s) • 4,76%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('LUIS EDUARDO')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LUIS EDUARDO</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">2 bilhete(s) • 4,76%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('MARCELO')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MARCELO</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">2 bilhete(s) • 4,76%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('MARTA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MARTA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">2 bilhete(s) • 4,76%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('REGINA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">REGINA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">2 bilhete(s) • 4,76%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('ANDRESSA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ANDRESSA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('CAROLINA (COLEGA EDUARDA)')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CAROLINA (COLEGA EDUARDA)</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('EDUARDA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">EDUARDA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('LARISSA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LARISSA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('LORENA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LORENA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('MICHAEL')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MICHAEL</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('RITA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RITA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('STEFANI')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">STEFANI</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('SUZANA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SUZANA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        
-          <div class="rank-row" onclick="selectParticipant('UMBELINA')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">UMBELINA</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">1 bilhete(s) • 2,38%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
-          </div>
-        </div>
+          <div class="acc-body" id="rankingList"></div>
         </details>
 
-        <details class="panel-acc" open="">
+        <details class="panel-acc" open>
           <summary>
             <span>🏆 Histórico de Ganhadores</span>
             <span id="historyCountBadge" style="color:#34d399;font-size:0.78rem;">0 sorteado(s)</span>
           </summary>
-          <div class="acc-body" id="historyList"><p style="font-size:0.8rem;color:var(--text-muted);padding-top:10px;">Nenhum sorteio realizado ainda nesta sessão.</p></div>
+          <div class="acc-body" id="historyList"></div>
         </details>
       </div>
     </div>
@@ -1033,228 +874,18 @@
       <div class="section-head">
         <div class="section-title">🎟️ Conferência Transparente da Urna</div>
         <div class="tabs">
-          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">42</span>)</button>
+          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">0</span>)</button>
           <button class="tab-btn" id="tabMap" onclick="setViewMode('map')">Mapa 01–100</button>
         </div>
       </div>
 
-      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Marcelo, 40, 41)..." oninput="renderTickets()">
+      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Elen, Talita, 87, 92)..." oninput="renderTickets()">
 
-      <div class="participant-chips" id="participantChips"><button class="p-chip active" onclick="selectParticipant('ALL')">Todos (42)</button><button class="p-chip " onclick="selectParticipant('ALBERI')">ALBERI (5)</button><button class="p-chip " onclick="selectParticipant('RONALDO')">RONALDO (5)</button><button class="p-chip " onclick="selectParticipant('TERESINHA')">TERESINHA (5)</button><button class="p-chip " onclick="selectParticipant('ADEMIR')">ADEMIR (4)</button><button class="p-chip " onclick="selectParticipant('LUCAS')">LUCAS (3)</button><button class="p-chip " onclick="selectParticipant('DAIANA')">DAIANA (2)</button><button class="p-chip " onclick="selectParticipant('LUIS EDUARDO')">LUIS EDUARDO (2)</button><button class="p-chip " onclick="selectParticipant('MARCELO')">MARCELO (2)</button><button class="p-chip " onclick="selectParticipant('MARTA')">MARTA (2)</button><button class="p-chip " onclick="selectParticipant('REGINA')">REGINA (2)</button><button class="p-chip " onclick="selectParticipant('ANDRESSA')">ANDRESSA (1)</button><button class="p-chip " onclick="selectParticipant('CAROLINA (COLEGA EDUARDA)')">CAROLINA (COLEGA EDUARDA) (1)</button><button class="p-chip " onclick="selectParticipant('EDUARDA')">EDUARDA (1)</button><button class="p-chip " onclick="selectParticipant('LARISSA')">LARISSA (1)</button><button class="p-chip " onclick="selectParticipant('LORENA')">LORENA (1)</button><button class="p-chip " onclick="selectParticipant('MICHAEL')">MICHAEL (1)</button><button class="p-chip " onclick="selectParticipant('RITA')">RITA (1)</button><button class="p-chip " onclick="selectParticipant('STEFANI')">STEFANI (1)</button><button class="p-chip " onclick="selectParticipant('SUZANA')">SUZANA (1)</button><button class="p-chip " onclick="selectParticipant('UMBELINA')">UMBELINA (1)</button></div>
+      <div class="participant-chips" id="participantChips"></div>
 
-      <div id="filterInfo" style="font-size:0.76rem;color:var(--gold);margin-bottom:8px;font-weight:700;">Exibindo apenas os números vendidos e validados na urna</div>
+      <div id="filterInfo" style="font-size:0.76rem;color:var(--gold);margin-bottom:8px;font-weight:700;"></div>
 
-      <div class="tickets-grid" id="ticketsGrid">
-          <div class="ticket   " style="">
-            <div class="ticket-num">02</div>
-            <div class="ticket-owner">RONALDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">06</div>
-            <div class="ticket-owner">RONALDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">07</div>
-            <div class="ticket-owner">RONALDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">09</div>
-            <div class="ticket-owner">ALBERI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">13</div>
-            <div class="ticket-owner">LUIS EDUARDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">15</div>
-            <div class="ticket-owner">REGINA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">16</div>
-            <div class="ticket-owner">RITA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">17</div>
-            <div class="ticket-owner">MARTA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">18</div>
-            <div class="ticket-owner">LUCAS</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">20</div>
-            <div class="ticket-owner">DAIANA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">21</div>
-            <div class="ticket-owner">UMBELINA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">22</div>
-            <div class="ticket-owner">MARTA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">24</div>
-            <div class="ticket-owner">ADEMIR</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">26</div>
-            <div class="ticket-owner">LUIS EDUARDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">27</div>
-            <div class="ticket-owner">ANDRESSA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">29</div>
-            <div class="ticket-owner">CAROLINA (COLEGA EDUARDA)</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">30</div>
-            <div class="ticket-owner">DAIANA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">33</div>
-            <div class="ticket-owner">TERESINHA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">35</div>
-            <div class="ticket-owner">TERESINHA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">36</div>
-            <div class="ticket-owner">ALBERI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">37</div>
-            <div class="ticket-owner">LARISSA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">38</div>
-            <div class="ticket-owner">REGINA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">40</div>
-            <div class="ticket-owner">MARCELO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">41</div>
-            <div class="ticket-owner">MARCELO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">42</div>
-            <div class="ticket-owner">ADEMIR</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">43</div>
-            <div class="ticket-owner">TERESINHA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">44</div>
-            <div class="ticket-owner">LUCAS</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">47</div>
-            <div class="ticket-owner">ADEMIR</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">48</div>
-            <div class="ticket-owner">ALBERI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">49</div>
-            <div class="ticket-owner">TERESINHA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">53</div>
-            <div class="ticket-owner">TERESINHA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">55</div>
-            <div class="ticket-owner">MICHAEL</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">56</div>
-            <div class="ticket-owner">EDUARDA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">59</div>
-            <div class="ticket-owner">LORENA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">62</div>
-            <div class="ticket-owner">ALBERI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">66</div>
-            <div class="ticket-owner">SUZANA</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">68</div>
-            <div class="ticket-owner">STEFANI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">77</div>
-            <div class="ticket-owner">ADEMIR</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">79</div>
-            <div class="ticket-owner">LUCAS</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">86</div>
-            <div class="ticket-owner">ALBERI</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">99</div>
-            <div class="ticket-owner">RONALDO</div>
-          </div>
-        
-          <div class="ticket   " style="">
-            <div class="ticket-num">100</div>
-            <div class="ticket-owner">RONALDO</div>
-          </div>
-        </div>
+      <div class="tickets-grid" id="ticketsGrid"></div>
     </section>
   </main>
 
@@ -1297,7 +928,7 @@
         Cole abaixo o JSON de auditoria copiado após o sorteio para recalcular o SHA-256 e comprovar que não houve manipulação.
       </p>
       <textarea id="verifyInput" class="code-area" placeholder="Cole o JSON do sorteio aqui..."></textarea>
-      <div id="verifyResult" style="margin-top: 8px; font-size: 0.8rem; font-weight: 700; color: rgb(248, 113, 113);">❌ ALERTA: O hash não corresponde aos dados informados.</div>
+      <div id="verifyResult" style="margin-top: 8px; font-size: 0.8rem; font-weight: 700;"></div>
       <div class="modal-actions">
         <button class="btn-primary" onclick="runVerification()">Verificar Assinatura</button>
         <button class="btn-secondary" onclick="closeModal('verifyModal')">Fechar</button>
@@ -1305,7 +936,7 @@
     </div>
   </div>
 
-  <div class="modal-backdrop open" id="editModal">
+  <div class="modal-backdrop" id="editModal">
     <div class="modal">
       <div class="section-title">✏️ Editar Lista de Bilhetes (01 a 100)</div>
       <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
@@ -1375,7 +1006,7 @@
 51 -
 52 -
 53 - TERESINHA
-54 -
+54 - ANDRESSA
 55 - MICHAEL
 56 - EDUARDA
 57 -
@@ -1404,7 +1035,7 @@
 80 -
 81 -
 82 -
-83 -
+83 - ANDRESSA
 84 -
 85 -
 86 - ALBERI
@@ -1423,11 +1054,28 @@
 99 - RONALDO
 100 - RONALDO`;
 
-    const STORAGE_LIST_KEY = 'rifa_custom_list_v1';
+    const STORAGE_LIST_KEY = 'rifa_custom_list_v2';
     const STORAGE_PHOTO_KEY = 'rifa_prize_photo_v1';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeOwner(name) {
+      return name
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
+    }
 
     function getInitialListText() {
       try {
+        localStorage.removeItem('rifa_custom_list_v1');
         const saved = localStorage.getItem(STORAGE_LIST_KEY);
         return saved && saved.trim().length > 0 ? saved : RAW_DEFAULT_LIST;
       } catch (_) {
@@ -1465,13 +1113,28 @@
       img.crossOrigin = 'anonymous';
       img.onload = () => {
         prizePhotoImg = img;
-        document.getElementById('prizeThumb').innerHTML = `<img src="${src}" alt="Prêmio" />`;
+        const thumb = document.getElementById('prizeThumb');
+        thumb.textContent = '';
+        const thumbImg = document.createElement('img');
+        thumbImg.src = src;
+        thumbImg.alt = 'Prêmio';
+        thumb.appendChild(thumbImg);
         if (lastAuditRecord) {
           buildWinnerCardDataUrl(lastAuditRecord);
-          document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Arte do Ganhador" />`;
+          renderCardPreview();
         }
       };
       img.src = src;
+    }
+
+    function renderCardPreview() {
+      const wrap = document.getElementById('cardPreviewWrap');
+      wrap.textContent = '';
+      if (!lastGeneratedCardDataUrl) return;
+      const cardImg = document.createElement('img');
+      cardImg.src = lastGeneratedCardDataUrl;
+      cardImg.alt = 'Arte do Ganhador';
+      wrap.appendChild(cardImg);
     }
 
     function loadSavedPrizePhoto() {
@@ -1488,10 +1151,15 @@
         const repoImg = new Image();
         repoImg.onload = () => {
           prizePhotoImg = repoImg;
-          document.getElementById('prizeThumb').innerHTML = `<img src="cesta.jpg" alt="Prêmio" />`;
+          const thumb = document.getElementById('prizeThumb');
+          thumb.textContent = '';
+          const thumbImg = document.createElement('img');
+          thumbImg.src = 'cesta.jpg';
+          thumbImg.alt = 'Prêmio';
+          thumb.appendChild(thumbImg);
           if (lastAuditRecord) {
             buildWinnerCardDataUrl(lastAuditRecord);
-            document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Arte do Ganhador" />`;
+            renderCardPreview();
           }
         };
         repoImg.src = 'cesta.jpg';
@@ -1536,8 +1204,10 @@
         const match = line.trim().match(/^(\d+)\s*-\s*(.*)$/);
         if (match) {
           const num = parseInt(match[1], 10);
-          const owner = match[2].trim().toUpperCase();
-          map.set(num, owner);
+          const owner = normalizeOwner(match[2]);
+          if (num >= 1 && num <= 100) {
+            map.set(num, owner);
+          }
         }
       }
       const slots = [];
@@ -1615,18 +1285,27 @@
     function getCountsByParticipant() {
       const counts = {};
       for (const t of activeTickets) counts[t.owner] = (counts[t.owner] || 0) + 1;
-      return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
     }
 
     function renderParticipantChips() {
       const container = document.getElementById('participantChips');
+      container.textContent = '';
       const entries = getCountsByParticipant();
-      let html = `<button class="p-chip ${selectedParticipant === 'ALL' ? 'active' : ''}" onclick="selectParticipant('ALL')">Todos (${activeTickets.length})</button>`;
+
+      const allBtn = document.createElement('button');
+      allBtn.className = `p-chip ${selectedParticipant === 'ALL' ? 'active' : ''}`;
+      allBtn.textContent = `Todos (${activeTickets.length})`;
+      allBtn.onclick = () => selectParticipant('ALL');
+      container.appendChild(allBtn);
+
       for (const [name, count] of entries) {
-        const active = selectedParticipant === name ? 'active' : '';
-        html += `<button class="p-chip ${active}" onclick="selectParticipant('${name.replace(/'/g, "\\'")}')">${name} (${count})</button>`;
+        const btn = document.createElement('button');
+        btn.className = `p-chip ${selectedParticipant === name ? 'active' : ''}`;
+        btn.textContent = `${name} (${count})`;
+        btn.onclick = () => selectParticipant(name);
+        container.appendChild(btn);
       }
-      container.innerHTML = html;
     }
 
     function selectParticipant(name) {
@@ -1640,28 +1319,57 @@
       document.getElementById('participantCountBadge').textContent = `${entries.length} participantes`;
       const total = activeTickets.length || 1;
       const maxCount = entries.length ? entries[0][1] : 1;
+      const listEl = document.getElementById('rankingList');
+      listEl.textContent = '';
 
-      document.getElementById('rankingList').innerHTML = entries.map(([name, count]) => {
+      for (const [name, count] of entries) {
         const pct = ((count / total) * 100).toFixed(2).replace('.', ',');
         const width = Math.round((count / maxCount) * 100);
-        return `
-          <div class="rank-row" onclick="selectParticipant('${name.replace(/'/g, "\\'")}')" style="cursor:pointer;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
-              <div style="font-size:0.7rem;color:var(--text-muted);">${count} bilhete(s) • ${pct}%</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${width}%"></div></div>
-          </div>
-        `;
-      }).join('');
+
+        const row = document.createElement('div');
+        row.className = 'rank-row';
+        row.style.cursor = 'pointer';
+        row.onclick = () => selectParticipant(name);
+
+        const info = document.createElement('div');
+        info.style.minWidth = '0';
+        info.style.flex = '1';
+
+        const title = document.createElement('div');
+        title.style.fontWeight = '700';
+        title.style.whiteSpace = 'nowrap';
+        title.style.overflow = 'hidden';
+        title.style.textOverflow = 'ellipsis';
+        title.textContent = name;
+
+        const sub = document.createElement('div');
+        sub.style.fontSize = '0.7rem';
+        sub.style.color = 'var(--text-muted)';
+        sub.textContent = `${count} bilhete(s) • ${pct}%`;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const barBg = document.createElement('div');
+        barBg.className = 'bar-bg';
+        const barFill = document.createElement('div');
+        barFill.className = 'bar-fill';
+        barFill.style.width = `${width}%`;
+        barBg.appendChild(barFill);
+
+        row.appendChild(info);
+        row.appendChild(barBg);
+        listEl.appendChild(row);
+      }
     }
 
     function renderTickets() {
       const grid = document.getElementById('ticketsGrid');
       const query = document.getElementById('searchInput').value.trim().toUpperCase();
       grid.className = viewMode === 'map' ? 'tickets-grid map-mode' : 'tickets-grid';
+      grid.textContent = '';
 
-      let list = viewMode === 'map' ? allSlots : allSlots.filter(s => s.sold);
+      const list = viewMode === 'map' ? allSlots : allSlots.filter(s => s.sold);
 
       if (selectedParticipant !== 'ALL') {
         const count = activeTickets.filter(t => t.owner === selectedParticipant).length;
@@ -1673,30 +1381,38 @@
         document.getElementById('filterInfo').textContent =
           viewMode === 'map'
             ? `Exibindo tabuleiro 01–100 (${emptyCount} números vazios fora do sorteio)`
-            : 'Exibindo apenas os números vendidos e validados na urna';
+            : `Exibindo todos os ${list.length} números vendidos e validados na urna`;
       }
 
-      grid.innerHTML = list.map(slot => {
+      for (const slot of list) {
         const matchesSearch = !query || slot.code.includes(query) || slot.owner.includes(query);
         const matchesFilter = selectedParticipant === 'ALL' || slot.owner === selectedParticipant;
-        if (viewMode === 'active' && (!matchesSearch || !matchesFilter)) return '';
+        if (viewMode === 'active' && (!matchesSearch || !matchesFilter)) continue;
 
         const isWon = wonNumbers.has(slot.number);
         const isDimmed = viewMode === 'map' && (!matchesSearch || !matchesFilter);
-        const classes = [
+
+        const card = document.createElement('div');
+        card.className = [
           'ticket',
           !slot.sold ? 'empty' : '',
           isWon ? 'won' : '',
           (selectedParticipant !== 'ALL' && slot.owner === selectedParticipant) ? 'highlight' : ''
-        ].join(' ');
+        ].filter(Boolean).join(' ');
+        if (isDimmed) card.style.opacity = '0.25';
 
-        return `
-          <div class="${classes}" style="${isDimmed ? 'opacity:0.25;' : ''}">
-            <div class="ticket-num">${slot.code}</div>
-            <div class="ticket-owner">${slot.sold ? slot.owner : 'VAZIO'}</div>
-          </div>
-        `;
-      }).join('');
+        const numEl = document.createElement('div');
+        numEl.className = 'ticket-num';
+        numEl.textContent = slot.code;
+
+        const ownerEl = document.createElement('div');
+        ownerEl.className = 'ticket-owner';
+        ownerEl.textContent = slot.sold ? slot.owner : 'VAZIO';
+
+        card.appendChild(numEl);
+        card.appendChild(ownerEl);
+        grid.appendChild(card);
+      }
     }
 
     function setViewMode(mode) {
@@ -1936,8 +1652,8 @@
       document.getElementById('mPrize').textContent = rec.premio;
       document.getElementById('mNumber').textContent = rec.numeroSorteado;
       document.getElementById('mWinner').textContent = rec.ganhador;
-      const imgUrl = buildWinnerCardDataUrl(rec);
-      document.getElementById('cardPreviewWrap').innerHTML = `<img src="${imgUrl}" alt="Arte do Ganhador" />`;
+      buildWinnerCardDataUrl(rec);
+      renderCardPreview();
       document.getElementById('winnerModal').classList.add('open');
     }
 
@@ -1956,19 +1672,47 @@
     function renderHistory() {
       document.getElementById('historyCountBadge').textContent = `${history.length} sorteado(s)`;
       const el = document.getElementById('historyList');
+      el.textContent = '';
+
       if (!history.length) {
-        el.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);padding-top:10px;">Nenhum sorteio realizado ainda nesta sessão.</p>`;
+        const p = document.createElement('p');
+        p.style.fontSize = '0.8rem';
+        p.style.color = 'var(--text-muted)';
+        p.style.paddingTop = '10px';
+        p.textContent = 'Nenhum sorteio realizado ainda nesta sessão.';
+        el.appendChild(p);
         return;
       }
-      el.innerHTML = history.map((h, i) => `
-        <div class="rank-row">
-          <div>
-            <div style="font-weight:800;color:#34d399;">#${h.numeroSorteado} — ${h.ganhador}</div>
-            <div style="font-size:0.7rem;color:var(--text-muted);">${h.premio} • SHA: ${h.sha256Final.slice(0, 16)}...</div>
-          </div>
-          <button class="btn-chip" style="min-height:30px;font-size:0.7rem;" onclick='openWinnerModal(history[${i}])'>Ver Arte</button>
-        </div>
-      `).join('');
+
+      history.forEach((h, i) => {
+        const row = document.createElement('div');
+        row.className = 'rank-row';
+
+        const left = document.createElement('div');
+        const winnerLine = document.createElement('div');
+        winnerLine.style.fontWeight = '800';
+        winnerLine.style.color = '#34d399';
+        winnerLine.textContent = `#${h.numeroSorteado} — ${h.ganhador}`;
+
+        const metaLine = document.createElement('div');
+        metaLine.style.fontSize = '0.7rem';
+        metaLine.style.color = 'var(--text-muted)';
+        metaLine.textContent = `${h.premio} • SHA: ${h.sha256Final.slice(0, 16)}...`;
+
+        left.appendChild(winnerLine);
+        left.appendChild(metaLine);
+
+        const btn = document.createElement('button');
+        btn.className = 'btn-chip';
+        btn.style.minHeight = '30px';
+        btn.style.fontSize = '0.7rem';
+        btn.textContent = 'Ver Arte';
+        btn.onclick = () => openWinnerModal(history[i]);
+
+        row.appendChild(left);
+        row.appendChild(btn);
+        el.appendChild(row);
+      });
     }
 
     function buildReceiptText(rec) {
@@ -2050,7 +1794,7 @@
           resEl.style.color = '#f87171';
           resEl.textContent = '❌ ALERTA: O hash não corresponde aos dados informados.';
         }
-      } catch (e) {
+      } catch (_) {
         resEl.style.color = '#facc15';
         resEl.textContent = '⚠️ JSON inválido. Cole o texto completo gerado pelo botão Copiar Auditoria JSON.';
       }
@@ -2203,6 +1947,5 @@
     initBgParticles();
     requestWakeLock();
   </script>
-
-
-<div id="f79v77plmz" style="position: static !important; display: block;"></div></body></html>
+</body>
+</html>
