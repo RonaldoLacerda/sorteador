@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#131c31" />
-  <title>Sorteador Digital Auditável</title>
+  <meta name="theme-color" content="#3b0d14" />
+  <title>Sorteador Oficial — Rifa Kit de Presentes</title>
   <style>
     :root {
-      --bg: #121a2d;
-      --surface: #1b2640;
-      --surface-2: #243354;
-      --surface-3: #2e416b;
-      --border: rgba(203, 213, 225, 0.24);
-      --border-strong: rgba(56, 189, 248, 0.55);
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
+      --bg: #26090e;
+      --bg-grad: #4a1019;
+      --surface: #360e15;
+      --surface-2: #48141d;
+      --surface-3: #5c1b26;
+      --cream: #fdf6f0;
+      --gold: #facc15;
+      --gold-2: #f59e0b;
+      --border: rgba(253, 246, 240, 0.22);
+      --border-strong: rgba(250, 204, 21, 0.55);
+      --text: #fffaf5;
+      --text-muted: #f3d5d8;
       --success: #10b981;
-      --warning: #f59e0b;
       --danger: #ef4444;
-      --radius: 16px;
+      --radius: 18px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -34,7 +35,7 @@
     html, body {
       width: 100%;
       overflow-x: hidden;
-      background: radial-gradient(circle at 20% 0%, #23355c 0%, var(--bg) 62%);
+      background: radial-gradient(circle at 50% 0%, var(--bg-grad) 0%, var(--bg) 70%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.45;
@@ -42,11 +43,32 @@
     }
 
     body {
-      padding-bottom: calc(84px + var(--safe-bottom));
+      padding-bottom: calc(88px + var(--safe-bottom));
     }
 
     @media (min-width: 1024px) {
-      body { padding-bottom: 32px; }
+      body { padding-bottom: 36px; }
+    }
+
+    /* Ambient Particles Canvas */
+    canvas#bgParticles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    header, main, .mobile-bar {
+      position: relative;
+      z-index: 2;
     }
 
     /* Header */
@@ -55,7 +77,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(22, 32, 54, 0.92);
+      background: rgba(43, 10, 16, 0.9);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
     }
@@ -78,21 +100,22 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
       display: grid;
       place-items: center;
-      font-weight: 800;
-      color: #061021;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #3b0d14;
       flex-shrink: 0;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
     }
 
     .brand-title {
-      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-      font-weight: 800;
+      font-size: clamp(0.95rem, 2.6vw, 1.18rem);
+      font-weight: 900;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
@@ -101,7 +124,7 @@
 
     .brand-sub {
       font-size: 0.72rem;
-      color: #34d399;
+      color: var(--gold);
       display: flex;
       align-items: center;
       gap: 5px;
@@ -114,12 +137,12 @@
       border-radius: 50%;
       background: #34d399;
       box-shadow: 0 0 8px #34d399;
-      animation: pulse 1.8s infinite;
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     .toolbar {
@@ -144,21 +167,21 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .btn-chip:hover { border-color: var(--border-strong); background: var(--surface-3); }
+    .btn-chip:active { transform: scale(0.96); }
     .btn-chip.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent);
-      color: #7dd3fc;
+      background: rgba(250, 204, 21, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     /* Main Layout */
@@ -173,7 +196,7 @@
 
     @media (min-width: 1024px) {
       main {
-        grid-template-columns: 430px 1fr;
+        grid-template-columns: 440px 1fr;
         align-items: start;
         padding: 0 20px;
       }
@@ -185,69 +208,134 @@
       border-radius: var(--radius);
       padding: 14px;
       min-width: 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
     }
 
     /* Stage / Palco */
     .stage-card {
-      background: linear-gradient(180deg, rgba(36, 51, 84, 0.96), rgba(24, 35, 59, 0.98));
-      border-color: var(--border-strong);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(180deg, #4b131d 0%, #310b12 100%);
+      border: 1.5px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
     }
 
-    .prize-row {
+    .prize-banner {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      background: rgba(253, 246, 240, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 14px;
+      padding: 8px 10px;
       margin-bottom: 12px;
+    }
+
+    .prize-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #ea580c);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      cursor: pointer;
+    }
+
+    .prize-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .input-box {
       width: 100%;
       min-height: 40px;
-      background: #141e33;
+      background: rgba(24, 5, 9, 0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
       color: var(--text);
       font-size: 0.85rem;
+      font-weight: 700;
       outline: none;
     }
 
-    .input-box:focus { border-color: var(--accent); }
+    .input-box:focus { border-color: var(--gold); }
 
+    /* Visor Animado */
     .visor {
       position: relative;
-      background: radial-gradient(circle at center, #253b68 0%, #15213b 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 22px 12px;
+      background: radial-gradient(circle at center, #6b1b29 0%, #24070c 100%);
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px;
+      padding: 24px 12px;
       text-align: center;
       overflow: hidden;
       margin-bottom: 12px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+    }
+
+    .visor::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(250, 204, 21, 0.16) 25%, transparent 50%);
+      animation: rotateGlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .visor.spinning {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.35);
+    }
+
+    .visor.pulse-pop {
+      animation: popScale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
     }
 
     .visor-label {
+      position: relative;
+      z-index: 1;
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #7dd3fc;
+      color: var(--gold);
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .visor-number {
-      font-size: clamp(3.5rem, 15vw, 5.2rem);
+      position: relative;
+      z-index: 1;
+      font-size: clamp(3.8rem, 16vw, 5.6rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #ffffff 25%, #7dd3fc 100%);
+      background: linear-gradient(180deg, #ffffff 20%, #facc15 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-variant-numeric: tabular-nums;
       margin: 6px 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
     }
 
     .visor-name {
-      font-size: clamp(1rem, 4.2vw, 1.35rem);
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.05rem, 4.4vw, 1.4rem);
       font-weight: 800;
       color: #ffffff;
       min-height: 1.6em;
@@ -260,7 +348,8 @@
 
     .visor.winner {
       border-color: #34d399;
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+      background: radial-gradient(circle at center, #0f5132 0%, #1d070c 100%);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.45);
     }
 
     .visor.winner .visor-number {
@@ -271,20 +360,20 @@
 
     .btn-draw {
       width: 100%;
-      min-height: 54px;
+      min-height: 56px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #2b090e;
+      font-size: 1.05rem;
+      font-weight: 900;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 8px 25px rgba(250, 204, 21, 0.35);
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .btn-draw:active { transform: scale(0.98); }
+    .btn-draw:active { transform: scale(0.97); }
     .btn-draw:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* Mobile Fixed Bottom Bar */
@@ -294,7 +383,7 @@
       left: 0;
       right: 0;
       z-index: 45;
-      background: rgba(22, 32, 54, 0.95);
+      background: rgba(43, 10, 16, 0.95);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-strong);
       padding: 10px 12px calc(10px + var(--safe-bottom));
@@ -309,7 +398,7 @@
     /* Audit Hash Box */
     .audit-box {
       margin-top: 12px;
-      background: #141e33;
+      background: rgba(24, 5, 9, 0.55);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
@@ -327,9 +416,9 @@
     .hash-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.7rem;
-      color: #e2e8f0;
+      color: #fde68a;
       word-break: break-all;
-      background: #1c2944;
+      background: rgba(0, 0, 0, 0.3);
       padding: 6px 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -353,8 +442,8 @@
 
     .stat-val {
       font-size: 1.05rem;
-      font-weight: 800;
-      color: #7dd3fc;
+      font-weight: 900;
+      color: var(--gold);
     }
 
     .stat-lbl {
@@ -379,7 +468,7 @@
 
     .tabs {
       display: flex;
-      background: #141e33;
+      background: rgba(24, 5, 9, 0.6);
       padding: 3px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -399,7 +488,7 @@
 
     .tab-btn.active {
       background: var(--surface-3);
-      color: #7dd3fc;
+      color: var(--gold);
     }
 
     .participant-chips {
@@ -413,7 +502,7 @@
 
     .p-chip {
       flex-shrink: 0;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -424,10 +513,10 @@
     }
 
     .p-chip.active {
-      background: #38bdf8;
-      color: #061021;
-      border-color: #38bdf8;
-      font-weight: 800;
+      background: var(--gold);
+      color: #2b090e;
+      border-color: var(--gold);
+      font-weight: 900;
     }
 
     /* Tickets Grid */
@@ -456,14 +545,14 @@
       border-radius: 12px;
       padding: 8px 6px;
       text-align: center;
-      transition: 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
       min-width: 0;
     }
 
     .ticket-num {
       font-size: 1.05rem;
       font-weight: 900;
-      color: #7dd3fc;
+      color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
 
@@ -478,8 +567,8 @@
     }
 
     .ticket.empty {
-      opacity: 0.42;
-      background: #152036;
+      opacity: 0.4;
+      background: rgba(24, 5, 9, 0.45);
       border-style: dashed;
     }
 
@@ -489,15 +578,15 @@
     }
 
     .ticket.highlight {
-      border-color: var(--warning);
-      background: rgba(245, 158, 11, 0.24);
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.22);
       transform: scale(1.04);
     }
 
     .ticket.won {
       border-color: #34d399;
       background: rgba(16, 185, 129, 0.25);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
     }
 
     .ticket.won .ticket-num { color: #34d399; }
@@ -533,14 +622,14 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.12);
+      border-bottom: 1px solid rgba(253, 246, 240, 0.12);
       font-size: 0.8rem;
     }
 
     .bar-bg {
       flex: 1;
       height: 7px;
-      background: #141e33;
+      background: rgba(24, 5, 9, 0.6);
       border-radius: 999px;
       overflow: hidden;
       max-width: 110px;
@@ -548,7 +637,7 @@
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--gold), #fb7185);
     }
 
     /* Modals */
@@ -556,7 +645,7 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(9, 14, 26, 0.82);
+      background: rgba(18, 4, 7, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -569,20 +658,33 @@
     .modal {
       width: 100%;
       max-width: 520px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-preview-wrap {
+      margin: 10px auto 0;
+      text-align: center;
+    }
+
+    .card-preview-wrap img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
     .modal-actions {
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     @media (min-width: 520px) {
@@ -596,6 +698,18 @@
       background: #10b981;
       color: #041810;
       font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .btn-gold {
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #2b090e;
+      font-weight: 900;
       font-size: 0.84rem;
       cursor: pointer;
       padding: 8px 12px;
@@ -616,7 +730,7 @@
     textarea.code-area {
       width: 100%;
       min-height: 160px;
-      background: #141e33;
+      background: rgba(24, 5, 9, 0.7);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -625,34 +739,29 @@
       font-size: 0.78rem;
       margin-top: 8px;
     }
-
-    canvas#confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-    }
   </style>
 </head>
 <body>
+  <canvas id="bgParticles"></canvas>
   <canvas id="confettiCanvas"></canvas>
+  <input type="file" id="prizePhotoInput" accept="image/*" style="display:none" onchange="handlePrizePhoto(event)" />
 
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon">CS</div>
+        <div class="brand-icon">🎁</div>
         <div>
-          <div class="brand-title">Sorteador Digital Auditável</div>
-          <div class="brand-sub"><span class="dot-live"></span> CSPRNG 256-bit + SHA-256</div>
+          <div class="brand-title">Rifa • Lindo Kit de Presentes</div>
+          <div class="brand-sub"><span class="dot-live"></span> Sorteio Auditável • 30/11</div>
         </div>
       </div>
 
       <div class="toolbar">
+        <button class="btn-chip active" id="btnPhoto" onclick="document.getElementById('prizePhotoInput').click()">🖼️ Foto Cesta</button>
         <button class="btn-chip active" id="btnCountdown" onclick="toggleCountdown()">⏱️ 3s: ON</button>
         <button class="btn-chip active" id="btnSound" onclick="toggleSound()">🔊 Som: ON</button>
         <button class="btn-chip" onclick="openVerifyModal()">🛡️ Auditar</button>
         <button class="btn-chip" onclick="openEditModal()">✏️ Bilhetes</button>
-        <button class="btn-chip" onclick="copyPreHash()">📋 Selo SHA</button>
         <button class="btn-chip" onclick="resetSession()">🔄 Resetar</button>
       </div>
     </div>
@@ -662,17 +771,21 @@
     <!-- COLUNA ESQUERDA: PALCO DE SORTEIO -->
     <div>
       <section class="card stage-card">
-        <div class="prize-row">
-          <input id="prizeInput" class="input-box" type="text" value="1º Prêmio Principal" placeholder="Nome do prêmio (ex: 1º Prêmio)" />
+        <div class="prize-banner">
+          <div class="prize-thumb" id="prizeThumb" title="Toque para anexar a foto da cesta" onclick="document.getElementById('prizePhotoInput').click()">🎁</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:0.68rem;color:var(--gold);font-weight:800;margin-bottom:3px;">PRÊMIO DO SORTEIO (toque na foto p/ trocar)</div>
+            <input id="prizeInput" class="input-box" type="text" value="Lindo Kit de Presentes (Natura + Toalhas)" placeholder="Nome do prêmio" />
+          </div>
         </div>
 
         <div class="visor" id="visor">
           <div class="visor-label" id="visorStatus">URNA AUDITADA PRONTA</div>
           <div class="visor-number" id="visorNumber">--</div>
-          <div class="visor-name" id="visorName">Aguardando início do sorteio</div>
+          <div class="visor-name" id="visorName">Toque em Sortear para iniciar</div>
         </div>
 
-        <button class="btn-draw" id="btnDrawDesktop" onclick="startDraw()">🎲 SORTEAR AGORA</button>
+        <button class="btn-draw" id="btnDrawDesktop" onclick="startDraw()">🎲 SORTEAR GANHADOR(A)</button>
 
         <div class="stats-grid">
           <div class="stat-pill">
@@ -702,7 +815,7 @@
       <details class="panel-acc" open>
         <summary>
           <span>📊 Ranking & Probabilidade por Pessoa</span>
-          <span id="participantCountBadge" style="color:#7dd3fc;font-size:0.78rem;">15 pessoas</span>
+          <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">15 pessoas</span>
         </summary>
         <div class="acc-body" id="rankingList"></div>
       </details>
@@ -733,7 +846,7 @@
 
       <div class="participant-chips" id="participantChips"></div>
 
-      <div id="filterInfo" style="font-size:0.76rem;color:#7dd3fc;margin-bottom:8px;font-weight:700;"></div>
+      <div id="filterInfo" style="font-size:0.76rem;color:var(--gold);margin-bottom:8px;font-weight:700;"></div>
 
       <div class="tickets-grid" id="ticketsGrid"></div>
     </section>
@@ -741,35 +854,33 @@
 
   <!-- BARRA FIXA MOBILE -->
   <div class="mobile-bar">
-    <button class="btn-draw" id="btnDrawMobile" onclick="startDraw()">🎲 SORTEAR AGORA</button>
+    <button class="btn-draw" id="btnDrawMobile" onclick="startDraw()">🎲 SORTEAR GANHADOR(A)</button>
   </div>
 
   <!-- MODAL VENCEDOR & CERTIFICADO -->
   <div class="modal-backdrop" id="winnerModal">
     <div class="modal">
       <div style="text-align:center;">
-        <div style="font-size:0.75rem;color:#34d399;font-weight:800;letter-spacing:0.1em;">✅ RESULTADO AUDITADO</div>
-        <div id="mPrize" style="font-size:0.9rem;color:var(--text-muted);margin-top:2px;"></div>
-        <div id="mNumber" style="font-size:3.6rem;font-weight:900;color:#34d399;line-height:1.05;margin:6px 0;">00</div>
-        <div id="mWinner" style="font-size:1.3rem;font-weight:800;">NOME</div>
+        <div style="font-size:0.75rem;color:#34d399;font-weight:800;letter-spacing:0.1em;">🎉 GANHADOR(A) OFICIAL</div>
+        <div id="mPrize" style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;"></div>
+        <div id="mNumber" style="font-size:3.4rem;font-weight:900;color:var(--gold);line-height:1.05;margin:4px 0;">00</div>
+        <div id="mWinner" style="font-size:1.3rem;font-weight:900;">NOME</div>
       </div>
 
-      <div class="audit-box" style="margin-top:12px;">
-        <div style="margin-bottom:4px;"><strong>Comprovante Criptográfico:</strong></div>
-        <div class="hash-text" id="mProofDetails"></div>
-      </div>
+      <!-- Prévia do Cartão Oficial da Rifa -->
+      <div class="card-preview-wrap" id="cardPreviewWrap"></div>
 
       <div class="modal-actions">
-        <button class="btn-primary" onclick="shareWhatsApp()">📲 Enviar no WhatsApp</button>
-        <button class="btn-secondary" onclick="downloadWinnerCard()">🖼️ Baixar Cartão PNG</button>
-        <button class="btn-secondary" onclick="copyAuditJSON()">📋 Copiar JSON Auditoria</button>
+        <button class="btn-gold" onclick="downloadWinnerCard()">🖼️ Baixar Arte do Ganhador</button>
+        <button class="btn-primary" onclick="shareWinnerCard()">📲 Compartilhar Foto/Texto</button>
+        <button class="btn-secondary" onclick="copyAuditJSON()">📋 Copiar Auditoria JSON</button>
         <button class="btn-secondary" onclick="closeModal('winnerModal')">Fechar</button>
       </div>
 
-      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;font-weight:700;">Próxima rodada (se houver 2º/3º prêmio):</div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;font-weight:700;">Se houver outro prêmio na sequência:</div>
         <div class="modal-actions" style="margin-top:0;">
-          <button class="btn-secondary" style="border-color:var(--warning);color:#fbbf24;" onclick="removeCurrentTicket()">Remover só este bilhete</button>
+          <button class="btn-secondary" style="border-color:var(--gold);color:var(--gold);" onclick="removeCurrentTicket()">Remover só este bilhete</button>
           <button class="btn-secondary" onclick="closeModal('winnerModal')">Manter bilhete na urna</button>
         </div>
       </div>
@@ -921,13 +1032,64 @@
     let isDrawing = false;
     let currentPreHash = '';
     let lastAuditRecord = null;
+    let lastGeneratedCardDataUrl = '';
+    let prizePhotoImg = null;
     let audioCtx = null;
+
+    // Carregar foto salva anteriormente no celular (localStorage)
+    function loadSavedPrizePhoto() {
+      try {
+        const saved = localStorage.getItem('rifa_prize_photo_v1');
+        if (saved) {
+          const img = new Image();
+          img.onload = () => {
+            prizePhotoImg = img;
+            document.getElementById('prizeThumb').innerHTML = `<img src="${saved}" alt="Prêmio" />`;
+          };
+          img.src = saved;
+        }
+      } catch (_) {}
+    }
+
+    function handlePrizePhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          // Redimensionar para caber leve no localStorage
+          const maxDim = 900;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.85);
+
+          const finalImg = new Image();
+          finalImg.onload = () => {
+            prizePhotoImg = finalImg;
+            document.getElementById('prizeThumb').innerHTML = `<img src="${dataUrl}" alt="Prêmio" />`;
+            try { localStorage.setItem('rifa_prize_photo_v1', dataUrl); } catch (_) {}
+            if (lastAuditRecord) {
+              buildWinnerCardDataUrl(lastAuditRecord);
+              document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Cartão Ganhador" />`;
+            }
+          };
+          finalImg.src = dataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     async function requestWakeLock() {
       try {
-        if ('wakeLock' in navigator) {
-          await navigator.wakeLock.request('screen');
-        }
+        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
       } catch (_) {}
     }
 
@@ -945,12 +1107,7 @@
       const slots = [];
       for (let i = 1; i <= 100; i++) {
         const owner = map.get(i) || '';
-        slots.push({
-          number: i,
-          code: String(i).padStart(2, '0'),
-          owner,
-          sold: owner.length > 0
-        });
+        slots.push({ number: i, code: String(i).padStart(2, '0'), owner, sold: owner.length > 0 });
       }
       allSlots = slots;
       activeTickets = slots.filter(s => s.sold && !wonNumbers.has(s.number));
@@ -972,14 +1129,10 @@
         crypto.getRandomValues(buf);
         rawVal = buf[0];
       } while (rawVal >= limit);
-      return {
-        index: rawVal % max,
-        rawUint32: rawVal,
-        entropyHex: Array.from(buf).map(n => n.toString(16).padStart(8, '0')).join('')
-      };
+      return { index: rawVal % max, rawUint32: rawVal };
     }
 
-    function playTone(freq, duration = 0.07, type = 'sine', gainVal = 0.08) {
+    function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.09) {
       if (!useSound) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -998,8 +1151,8 @@
     }
 
     function playFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.3, 'triangle', 0.14), i * 110);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.34, 'triangle', 0.14), i * 110);
       });
     }
 
@@ -1025,9 +1178,7 @@
 
     function getCountsByParticipant() {
       const counts = {};
-      for (const t of activeTickets) {
-        counts[t.owner] = (counts[t.owner] || 0) + 1;
-      }
+      for (const t of activeTickets) counts[t.owner] = (counts[t.owner] || 0) + 1;
       return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     }
 
@@ -1132,40 +1283,41 @@
       const vNum = document.getElementById('visorNumber');
       const vName = document.getElementById('visorName');
       visor.classList.remove('winner');
+      visor.classList.add('spinning');
 
-      // Contagem regressiva mais cadenciada (3... 2... 1...)
       if (useCountdown) {
         for (let c = 3; c >= 1; c--) {
           vStatus.textContent = 'CONTAGEM REGRESSIVA';
           vNum.textContent = c;
           vName.textContent = 'Preparando sorteio na urna...';
-          playTone(c === 1 ? 587.33 : 440, 0.18, 'sine', 0.12);
-          if (navigator.vibrate) navigator.vibrate(50);
+          visor.classList.remove('pulse-pop');
+          void visor.offsetWidth;
+          visor.classList.add('pulse-pop');
+          playTone(c === 1 ? 587.33 : 440, 0.2, 'sine', 0.13);
+          if (navigator.vibrate) navigator.vibrate(55);
           await sleep(1050);
         }
-        vStatus.textContent = 'INICIANDO SORTEIO...';
+        vStatus.textContent = 'INICIANDO ROLETA...';
         vNum.textContent = '••';
         vName.textContent = 'Validando entropia CSPRNG...';
-        await sleep(550);
+        await sleep(500);
       }
 
-      // Roleta mais longa e desacelerando aos poucos
-      vStatus.textContent = 'EMBARALHANDO URNA AUDITADA...';
-      const steps = 42;
+      vStatus.textContent = 'SORTEANDO ENTRE OS 37 BILHETES...';
+      const steps = 44;
       for (let i = 0; i < steps; i++) {
         const rnd = activeTickets[Math.floor(Math.random() * activeTickets.length)];
         vNum.textContent = rnd.code;
         vName.textContent = rnd.owner;
         playTone(260 + i * 11, 0.05, 'triangle', 0.06);
         if (navigator.vibrate && i % 4 === 0) navigator.vibrate(25);
-        const delay = i < 24 ? 55 + i * 2 : 105 + Math.pow((i - 24), 1.45) * 9;
+        const delay = i < 24 ? 55 + i * 2 : 105 + Math.pow((i - 24), 1.48) * 9;
         await sleep(delay);
       }
 
-      await sleep(320);
+      await sleep(340);
 
-      // Extração Oficial Criptográfica
-      const prize = document.getElementById('prizeInput').value.trim() || 'Prêmio Principal';
+      const prize = document.getElementById('prizeInput').value.trim() || 'Lindo Kit de Presentes';
       const drawResult = secureRandomIndex(activeTickets.length);
       const winner = activeTickets[drawResult.index];
       const timestampISO = new Date().toISOString();
@@ -1199,17 +1351,18 @@
       wonNumbers.add(winner.number);
       history.unshift(lastAuditRecord);
 
+      visor.classList.remove('spinning');
       vStatus.textContent = '🎉 BILHETE SORTEADO!';
       vNum.textContent = winner.code;
       vName.textContent = winner.owner;
-      visor.classList.add('winner');
+      visor.classList.add('winner', 'pulse-pop');
 
       playFanfare();
-      if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 240]);
-      launchConfetti();
+      if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 260]);
+      launchCelebration();
 
       await updateUI();
-      await sleep(550);
+      await sleep(750);
       openWinnerModal(lastAuditRecord);
 
       isDrawing = false;
@@ -1221,15 +1374,138 @@
       document.getElementById('btnDrawMobile').disabled = state;
     }
 
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Gera a arte comemorativa 1080x1350 no estilo da Rifa
+    function buildWinnerCardDataUrl(rec) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo Creme Papel Editorial (combinando com o cartaz)
+      ctx.fillStyle = '#fdf6f0';
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Faixa superior Bordô
+      const topGrad = ctx.createLinearGradient(0, 0, 1080, 320);
+      topGrad.addColorStop(0, '#7c1420');
+      topGrad.addColorStop(1, '#4a0c13');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, 1080, 290);
+
+      // Moldura dourada externa
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(28, 28, 1024, 1294);
+
+      // Título Topo
+      ctx.fillStyle = '#facc15';
+      ctx.font = '900 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ RESULTADO OFICIAL DA RIFA ✨', 540, 95);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 44px sans-serif';
+      ctx.fillText(rec.premio.slice(0, 38), 540, 160);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 28px sans-serif';
+      ctx.fillText('Sorteio realizado em 30/11 • Urna com ' + rec.totalBilhetesNaUrna + ' bilhetes', 540, 215);
+
+      // Área Central: Foto da Cesta (ou vitrine ilustrada do kit)
+      const boxX = 90, boxY = 260, boxW = 900, boxH = 440;
+      ctx.save();
+      roundRect(ctx, boxX, boxY, boxW, boxH, 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#7c1420';
+      ctx.stroke();
+      ctx.clip();
+
+      if (prizePhotoImg) {
+        // Desenha a foto real da cesta centralizada (cover)
+        const scale = Math.max(boxW / prizePhotoImg.width, boxH / prizePhotoImg.height);
+        const dw = prizePhotoImg.width * scale;
+        const dh = prizePhotoImg.height * scale;
+        ctx.drawImage(prizePhotoImg, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+      } else {
+        // Vitrine elegante com os itens do kit caso a foto não tenha sido anexada
+        const kitGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+        kitGrad.addColorStop(0, '#fff1f2');
+        kitGrad.addColorStop(1, '#ffe4e6');
+        ctx.fillStyle = kitGrad;
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+
+        ctx.fillStyle = '#7c1420';
+        ctx.font = '900 38px sans-serif';
+        ctx.fillText('🎁 LINDO KIT DE PRESENTES', 540, 330);
+
+        const items = [
+          '• Jogo de toalha (banho e rosto)',
+          '• Desodorante + Sabonete Natura Tododia',
+          '• Refil de hidratante + Perfume miniatura Kriska'
+        ];
+        ctx.fillStyle = '#3f0d14';
+        ctx.font = '700 29px sans-serif';
+        items.forEach((it, idx) => ctx.fillText(it, 540, 410 + idx * 54));
+
+        ctx.fillStyle = '#9f1239';
+        ctx.font = 'italic 700 26px sans-serif';
+        ctx.fillText('“Um presente com muito carinho!”', 540, 635);
+      }
+      ctx.restore();
+
+      // Selo do Número Sorteado
+      ctx.fillStyle = '#7c1420';
+      roundRect(ctx, 130, 735, 820, 360, 30);
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#facc15';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '800 30px sans-serif';
+      ctx.fillText('NÚMERO SORTEADO', 540, 795);
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = '900 155px sans-serif';
+      ctx.fillText(rec.numeroSorteado, 540, 945);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px sans-serif';
+      const winnerDisplay = rec.ganhador.length > 26 ? rec.ganhador.slice(0, 26) + '...' : rec.ganhador;
+      ctx.fillText('🏆 ' + winnerDisplay, 540, 1035);
+
+      // Rodapé de Auditoria Transparente
+      ctx.fillStyle = '#4a0c13';
+      ctx.font = '700 24px sans-serif';
+      ctx.fillText('PARABÉNS! OBRIGADO A TODOS QUE PARTICIPARAM ❤️', 540, 1155);
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '22px monospace';
+      ctx.fillText(`Data/Hora UTC: ${rec.dataHoraUTC}`, 540, 1215);
+      ctx.fillText(`Selo SHA-256: ${rec.sha256Final.slice(0, 36)}...`, 540, 1255);
+
+      lastGeneratedCardDataUrl = canvas.toDataURL('image/png');
+      return lastGeneratedCardDataUrl;
+    }
+
     function openWinnerModal(rec) {
       document.getElementById('mPrize').textContent = rec.premio;
       document.getElementById('mNumber').textContent = rec.numeroSorteado;
       document.getElementById('mWinner').textContent = rec.ganhador;
-      document.getElementById('mProofDetails').innerHTML = `
-        Data/Hora (UTC): ${rec.dataHoraUTC}<br/>
-        Urna: ${rec.totalBilhetesNaUrna} bilhetes • Índice: ${rec.indiceSorteado}<br/>
-        SHA-256 Final: ${rec.sha256Final}
-      `;
+      const imgUrl = buildWinnerCardDataUrl(rec);
+      document.getElementById('cardPreviewWrap').innerHTML = `<img src="${imgUrl}" alt="Arte do Ganhador" />`;
       document.getElementById('winnerModal').classList.add('open');
     }
 
@@ -1258,90 +1534,61 @@
             <div style="font-weight:800;color:#34d399;">#${h.numeroSorteado} — ${h.ganhador}</div>
             <div style="font-size:0.7rem;color:var(--text-muted);">${h.premio} • SHA: ${h.sha256Final.slice(0, 16)}...</div>
           </div>
-          <button class="btn-chip" style="min-height:30px;font-size:0.7rem;" onclick='openWinnerModal(history[${i}])'>Ver</button>
+          <button class="btn-chip" style="min-height:30px;font-size:0.7rem;" onclick='openWinnerModal(history[${i}])'>Ver Arte</button>
         </div>
       `).join('');
     }
 
     function buildReceiptText(rec) {
       return [
-        `🏆 *RESULTADO OFICIAL DO SORTEIO*`,
+        `🎉 *RESULTADO OFICIAL DA RIFA!*`,
         `🎁 *Prêmio:* ${rec.premio}`,
         `🎟️ *Número Sorteado:* ${rec.numeroSorteado}`,
-        `🥳 *Ganhador(a):* ${rec.ganhador}`,
-        `📊 *Urna:* ${rec.totalBilhetesNaUrna} bilhetes vendidos`,
+        `🏆 *Ganhador(a):* ${rec.ganhador}`,
+        `📊 *Urna:* ${rec.totalBilhetesNaUrna} bilhetes participantes`,
         `🕒 *Horário (UTC):* ${rec.dataHoraUTC}`,
         `🔐 *Auditoria SHA-256:* ${rec.sha256Final}`
       ].join('\n');
     }
 
-    async function shareWhatsApp() {
+    async function shareWinnerCard() {
       if (!lastAuditRecord) return;
       const text = buildReceiptText(lastAuditRecord);
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Resultado do Sorteio', text });
+      try {
+        if (navigator.canShare && lastGeneratedCardDataUrl) {
+          const res = await fetch(lastGeneratedCardDataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], `ganhador-${lastAuditRecord.numeroSorteado}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Ganhador da Rifa', text, files: [file] });
+            return;
+          }
+        }
+        if (navigator.share) {
+          await navigator.share({ title: 'Ganhador da Rifa', text });
           return;
-        } catch (_) {}
-      }
+        }
+      } catch (_) {}
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function downloadWinnerCard() {
+      if (!lastGeneratedCardDataUrl) return;
+      const link = document.createElement('a');
+      link.download = `ganhador-rifa-${lastAuditRecord.numeroSorteado}.png`;
+      link.href = lastGeneratedCardDataUrl;
+      link.click();
     }
 
     function copyPreHash() {
       navigator.clipboard.writeText(currentPreHash);
-      alert('Selo SHA-256 da urna copiado! Você pode colar no grupo antes de iniciar o sorteio.');
+      alert('Selo SHA-256 da urna copiado! Cole no grupo antes de iniciar o sorteio.');
     }
 
     function copyAuditJSON() {
       if (!lastAuditRecord) return;
       navigator.clipboard.writeText(JSON.stringify(lastAuditRecord, null, 2));
       alert('JSON completo de auditoria copiado!');
-    }
-
-    function downloadWinnerCard() {
-      if (!lastAuditRecord) return;
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1080;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-      grad.addColorStop(0, '#131d33');
-      grad.addColorStop(1, '#233863');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1080);
-
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(44, 44, 992, 992);
-
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('SORTEIO DIGITAL AUDITÁVEL', 540, 140);
-
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 38px sans-serif';
-      ctx.fillText(lastAuditRecord.premio.toUpperCase(), 540, 220);
-
-      ctx.fillStyle = '#34d399';
-      ctx.font = '900 280px sans-serif';
-      ctx.fillText(lastAuditRecord.numeroSorteado, 540, 530);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 54px sans-serif';
-      ctx.fillText(lastAuditRecord.ganhador, 540, 650);
-
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '26px monospace';
-      ctx.fillText(`UTC: ${lastAuditRecord.dataHoraUTC}`, 540, 770);
-      ctx.fillText(`SHA-256: ${lastAuditRecord.sha256Final.slice(0, 32)}...`, 540, 825);
-      ctx.fillText(`Urna: ${lastAuditRecord.totalBilhetesNaUrna} bilhetes validados`, 540, 880);
-
-      const link = document.createElement('a');
-      link.download = `ganhador-${lastAuditRecord.numeroSorteado}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
     }
 
     function openVerifyModal() {
@@ -1372,8 +1619,8 @@
           resEl.textContent = '❌ ALERTA: O hash não corresponde aos dados informados.';
         }
       } catch (e) {
-        resEl.style.color = '#fbbf24';
-        resEl.textContent = '⚠️ JSON inválido. Cole o texto completo gerado pelo botão Copiar JSON Auditoria.';
+        resEl.style.color = '#facc15';
+        resEl.textContent = '⚠️ JSON inválido. Cole o texto completo gerado pelo botão Copiar Auditoria JSON.';
       }
     }
 
@@ -1413,47 +1660,89 @@
       document.getElementById('visor').classList.remove('winner');
       document.getElementById('visorStatus').textContent = 'URNA AUDITADA PRONTA';
       document.getElementById('visorNumber').textContent = '--';
-      document.getElementById('visorName').textContent = 'Aguardando início do sorteio';
+      document.getElementById('visorName').textContent = 'Toque em Sortear para iniciar';
       parseList(rawText);
       updateUI();
     }
 
-    function sleep(ms) {
-      return new Promise(r => setTimeout(r, ms));
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    // Animação sutil de partículas douradas no fundo
+    function initBgParticles() {
+      const canvas = document.getElementById('bgParticles');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const dots = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 2.5,
+        vy: -0.25 - Math.random() * 0.45,
+        vx: -0.2 + Math.random() * 0.4,
+        a: 0.2 + Math.random() * 0.5
+      }));
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx; d.y += d.vy;
+          if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 204, 21, ${d.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
     }
 
-    function launchConfetti() {
+    // Confetes + Fogos na celebração
+    function launchCelebration() {
       const canvas = document.getElementById('confettiCanvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#38bdf8', '#10b981', '#f59e0b', '#818cf8', '#f43f5e'];
-      const pieces = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 200,
+      const colors = ['#facc15', '#10b981', '#fb7185', '#38bdf8', '#ffffff'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: canvas.width * (0.15 + Math.random() * 0.7),
+        y: canvas.height * 0.35,
         r: 5 + Math.random() * 6,
         c: colors[Math.floor(Math.random() * colors.length)],
-        vy: 3 + Math.random() * 5,
-        vx: -2 + Math.random() * 4
+        vx: -7 + Math.random() * 14,
+        vy: -12 + Math.random() * 9,
+        g: 0.28,
+        rot: Math.random() * Math.PI
       }));
       let frame = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const p of pieces) {
+          p.vy += p.g;
           p.x += p.vx;
           p.y += p.vy;
+          p.rot += 0.1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
           ctx.fillStyle = p.c;
-          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
         }
         frame++;
-        if (frame < 130) requestAnimationFrame(draw);
+        if (frame < 160) requestAnimationFrame(draw);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       draw();
     }
 
+    loadSavedPrizePhoto();
     parseList(rawText);
     updateUI();
+    initBgParticles();
     requestWakeLock();
   </script>
 </body>
