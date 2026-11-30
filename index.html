@@ -138,4 +138,1315 @@
     }
 
     .btn-chip {
-      min
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.15s ease;
+    }
+
+    .btn-chip:hover { border-color: var(--border-strong); background: var(--surface-3); }
+    .btn-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      main {
+        grid-template-columns: 430px 1fr;
+        align-items: start;
+        padding: 0 20px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-width: 0;
+    }
+
+    /* Stage / Palco */
+    .stage-card {
+      background: linear-gradient(180deg, rgba(20, 28, 47, 0.95), rgba(14, 19, 32, 0.98));
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .prize-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      width: 100%;
+      min-height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .input-box:focus { border-color: var(--accent); }
+
+    .visor {
+      position: relative;
+      background: radial-gradient(circle at center, #13213c 0%, #070b14 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .visor-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .visor-number {
+      font-size: clamp(3.4rem, 15vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 20%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+    }
+
+    .visor-name {
+      font-size: clamp(1rem, 4.2vw, 1.35rem);
+      font-weight: 800;
+      color: #f8fafc;
+      min-height: 1.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      word-break: break-word;
+    }
+
+    .visor.winner {
+      border-color: var(--success);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+    }
+
+    .visor.winner .visor-number {
+      background: linear-gradient(180deg, #ffffff 15%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-draw {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-draw:active { transform: scale(0.98); }
+    .btn-draw:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Mobile Fixed Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(7, 9, 15, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-bar { display: none; }
+    }
+
+    /* Audit Hash Box */
+    .audit-box {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.74rem;
+    }
+
+    .audit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hash-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: var(--surface);
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Urna & Controls */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .tab-btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-3);
+      color: var(--accent);
+    }
+
+    .participant-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 8px 0 10px;
+      scrollbar-width: thin;
+    }
+
+    .p-chip {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .p-chip.active {
+      background: var(--accent);
+      color: #050811;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Tickets Grid */
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+    }
+
+    .tickets-grid.map-mode {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media (min-width: 768px) {
+      .tickets-grid {
+        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      }
+      .tickets-grid.map-mode {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .ticket {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      transition: 0.15s ease;
+      min-width: 0;
+    }
+
+    .ticket-num {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticket-owner {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .ticket.empty {
+      opacity: 0.34;
+      background: var(--bg);
+      border-style: dashed;
+    }
+
+    .ticket.empty .ticket-num {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .ticket.highlight {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.18);
+      transform: scale(1.04);
+    }
+
+    .ticket.won {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.2);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .ticket.won .ticket-num { color: var(--success); }
+
+    /* Accordion / Secondary panels */
+    details.panel-acc {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    details.panel-acc summary {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .acc-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.8rem;
+    }
+
+    .bar-bg {
+      flex: 1;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      max-width: 110px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 17, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--success);
+      color: #03150e;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    textarea.code-area {
+      width: 100%;
+      min-height: 160px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">CS</div>
+        <div>
+          <div class="brand-title">Sorteador Digital Auditável</div>
+          <div class="brand-sub"><span class="dot-live"></span> CSPRNG 256-bit + SHA-256</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-chip active" id="btnCountdown" onclick="toggleCountdown()">⏱️ 3s: ON</button>
+        <button class="btn-chip active" id="btnSound" onclick="toggleSound()">🔊 Som: ON</button>
+        <button class="btn-chip" onclick="openVerifyModal()">🛡️ Auditar</button>
+        <button class="btn-chip" onclick="openEditModal()">✏️ Bilhetes</button>
+        <button class="btn-chip" onclick="copyPreHash()">📋 Selo SHA</button>
+        <button class="btn-chip" onclick="resetSession()">🔄 Resetar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- COLUNA ESQUERDA: PALCO DE SORTEIO -->
+    <div>
+      <section class="card stage-card">
+        <div class="prize-row">
+          <input id="prizeInput" class="input-box" type="text" value="1º Prêmio Principal" placeholder="Nome do prêmio (ex: 1º Prêmio)" />
+        </div>
+
+        <div class="visor" id="visor">
+          <div class="visor-label" id="visorStatus">URNA AUDITADA PRONTA</div>
+          <div class="visor-number" id="visorNumber">--</div>
+          <div class="visor-name" id="visorName">Aguardando início do sorteio</div>
+        </div>
+
+        <button class="btn-draw" id="btnDrawDesktop" onclick="startDraw()">🎲 SORTEAR AGORA</button>
+
+        <div class="stats-grid">
+          <div class="stat-pill">
+            <div class="stat-val" id="statActive">37</div>
+            <div class="stat-lbl">Na Urna</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="statEmpty">63</div>
+            <div class="stat-lbl">Vazios Fora</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" id="statProb">2,70%</div>
+            <div class="stat-lbl">Chance / Cota</div>
+          </div>
+        </div>
+
+        <div class="audit-box">
+          <div class="audit-row">
+            <strong>🔐 Selo SHA-256 Pré-Sorteio (Urna Ativa)</strong>
+            <button class="btn-chip" style="min-height:28px;padding:2px 8px;font-size:0.7rem;" onclick="copyPreHash()">Copiar</button>
+          </div>
+          <div class="hash-text" id="preHashDisplay">Calculando SHA-256...</div>
+        </div>
+      </section>
+
+      <!-- RANKING DE PROBABILIDADES -->
+      <details class="panel-acc" open>
+        <summary>
+          <span>📊 Ranking & Probabilidade por Pessoa</span>
+          <span id="participantCountBadge" style="color:var(--accent);font-size:0.78rem;">15 pessoas</span>
+        </summary>
+        <div class="acc-body" id="rankingList"></div>
+      </details>
+
+      <!-- HISTÓRICO DE SORTEADOS -->
+      <details class="panel-acc" open>
+        <summary>
+          <span>🏆 Histórico de Ganhadores</span>
+          <span id="historyCountBadge" style="color:var(--success);font-size:0.78rem;">0 sorteados</span>
+        </summary>
+        <div class="acc-body" id="historyList">
+          <p style="font-size:0.8rem;color:var(--text-muted);padding-top:10px;">Nenhum sorteio realizado ainda nesta sessão.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- COLUNA DIREITA: URNA TRANSPARENTE -->
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title">🎟️ Conferência Transparente da Urna</div>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">37</span>)</button>
+          <button class="tab-btn" id="tabMap" onclick="setViewMode('map')">Mapa 01–100</button>
+        </div>
+      </div>
+
+      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Ronaldo, 59)..." oninput="renderTickets()" />
+
+      <div class="participant-chips" id="participantChips"></div>
+
+      <div id="filterInfo" style="font-size:0.76rem;color:var(--accent);margin-bottom:8px;font-weight:600;"></div>
+
+      <div class="tickets-grid" id="ticketsGrid"></div>
+    </section>
+  </main>
+
+  <!-- BARRA FIXA MOBILE -->
+  <div class="mobile-bar">
+    <button class="btn-draw" id="btnDrawMobile" onclick="startDraw()">🎲 SORTEAR AGORA</button>
+  </div>
+
+  <!-- MODAL VENCEDOR & CERTIFICADO -->
+  <div class="modal-backdrop" id="winnerModal">
+    <div class="modal">
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem;color:var(--success);font-weight:800;letter-spacing:0.1em;">✅ RESULTADO AUDITADO</div>
+        <div id="mPrize" style="font-size:0.9rem;color:var(--text-muted);margin-top:2px;"></div>
+        <div id="mNumber" style="font-size:3.6rem;font-weight:900;color:var(--success);line-height:1.05;margin:6px 0;">00</div>
+        <div id="mWinner" style="font-size:1.3rem;font-weight:800;">NOME</div>
+      </div>
+
+      <div class="audit-box" style="margin-top:12px;">
+        <div style="margin-bottom:4px;"><strong>Comprovante Criptográfico:</strong></div>
+        <div class="hash-text" id="mProofDetails"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="shareWhatsApp()">📲 Enviar no WhatsApp</button>
+        <button class="btn-secondary" onclick="downloadWinnerCard()">🖼️ Baixar Cartão PNG</button>
+        <button class="btn-secondary" onclick="copyAuditJSON()">📋 Copiar JSON Auditoria</button>
+        <button class="btn-secondary" onclick="closeModal('winnerModal')">Fechar</button>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:8px;font-weight:700;">Próxima rodada (se houver 2º/3º prêmio):</div>
+        <div class="modal-actions" style="margin-top:0;">
+          <button class="btn-secondary" style="border-color:var(--warning);color:var(--warning);" onclick="removeCurrentTicket()">Remover só este bilhete</button>
+          <button class="btn-secondary" onclick="closeModal('winnerModal')">Manter bilhete na urna</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AUDITORIA SHA-256 -->
+  <div class="modal-backdrop" id="verifyModal">
+    <div class="modal">
+      <div class="section-title">🛡️ Verificador Independente SHA-256</div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+        Cole abaixo o JSON de auditoria copiado após o sorteio para recalcular o SHA-256 e comprovar que não houve manipulação.
+      </p>
+      <textarea id="verifyInput" class="code-area" placeholder='Cole o JSON do sorteio aqui...'></textarea>
+      <div id="verifyResult" style="margin-top:8px;font-size:0.8rem;font-weight:700;"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="runVerification()">Verificar Assinatura</button>
+        <button class="btn-secondary" onclick="closeModal('verifyModal')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR LISTA -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="section-title">✏️ Editar Lista de Bilhetes (01 a 100)</div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+        Linhas sem nome após o traço são ignoradas automaticamente na urna.
+      </p>
+      <textarea id="editInput" class="code-area"></textarea>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="saveEditedList()">Salvar e Atualizar Urna</button>
+        <button class="btn-secondary" onclick="closeModal('editModal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_DEFAULT_LIST = `1 -
+2 - RONALDO
+3 -
+4 -
+5 -
+6 - RONALDO
+7 - RONALDO
+8 -
+9 - ALBERI
+10 -
+11 -
+12 -
+13 - LUIS EDUARDO
+14 -
+15 - REGINA
+16 - RITA
+17 - RONALDO (PAI)
+18 -
+19 -
+20 - DAIANA
+21 - UMBELINA
+22 - RONALDO (PAI)
+23 -
+24 - ADEMIR
+25 -
+26 - LUIS EDUARDO
+27 - ANDRESSA
+28 -
+29 - CAROLINA (COLEGA EDUARDA)
+30 - DAIANA
+31 -
+32 -
+33 - TERESINHA
+34 -
+35 - TERESINHA
+36 - ALBERI
+37 - LARISSA
+38 - REGINA
+39 -
+40 -
+41 -
+42 - ADEMIR
+43 - TERESINHA
+44 -
+45 -
+46 -
+47 - ADEMIR
+48 - ALBERI
+49 - TERESINHA
+50 -
+51 -
+52 -
+53 - TERESINHA
+54 -
+55 - MICHAEL
+56 - EDUARDA
+57 -
+58 -
+59 - LORENA
+60 -
+61 -
+62 - ALBERI
+63 -
+64 -
+65 -
+66 - SUZANA
+67 -
+68 - STEFANI
+69 -
+70 -
+71 -
+72 -
+73 -
+74 -
+75 -
+76 -
+77 - ADEMIR
+78 -
+79 -
+80 -
+81 -
+82 -
+83 -
+84 -
+85 -
+86 - ALBERI
+87 -
+88 -
+89 -
+90 -
+91 -
+92 -
+93 -
+94 -
+95 -
+96 -
+97 -
+98 -
+99 - RONALDO
+100 - RONALDO`;
+
+    let rawText = RAW_DEFAULT_LIST;
+    let allSlots = [];
+    let activeTickets = [];
+    let wonNumbers = new Set();
+    let history = [];
+    let viewMode = 'active';
+    let selectedParticipant = 'ALL';
+    let useCountdown = true;
+    let useSound = true;
+    let isDrawing = false;
+    let currentPreHash = '';
+    let lastAuditRecord = null;
+    let audioCtx = null;
+
+    // Wake Lock para manter tela ligada no celular
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          await navigator.wakeLock.request('screen');
+        }
+      } catch (_) {}
+    }
+
+    function parseList(text) {
+      const lines = text.split('\n');
+      const map = new Map();
+      for (const line of lines) {
+        const match = line.trim().match(/^(\d+)\s*-\s*(.*)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          const owner = match[2].trim().toUpperCase();
+          map.set(num, owner);
+        }
+      }
+      const slots = [];
+      for (let i = 1; i <= 100; i++) {
+        const owner = map.get(i) || '';
+        slots.push({
+          number: i,
+          code: String(i).padStart(2, '0'),
+          owner,
+          sold: owner.length > 0
+        });
+      }
+      allSlots = slots;
+      activeTickets = slots.filter(s => s.sold && !wonNumbers.has(s.number));
+    }
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // CSPRNG sem viés de módulo (Rejection Sampling 32-bit)
+    function secureRandomIndex(max) {
+      const range = 0x100000000;
+      const limit = range - (range % max);
+      const buf = new Uint32Array(8);
+      let rawVal = 0;
+      do {
+        crypto.getRandomValues(buf);
+        rawVal = buf[0];
+      } while (rawVal >= limit);
+      return {
+        index: rawVal % max,
+        rawUint32: rawVal,
+        entropyHex: Array.from(buf).map(n => n.toString(16).padStart(8, '0')).join('')
+      };
+    }
+
+    function playTone(freq, duration = 0.06, type = 'sine', gainVal = 0.08) {
+      if (!useSound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function playFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.28, 'triangle', 0.14), i * 95);
+      });
+    }
+
+    async function updateUI() {
+      const totalActive = activeTickets.length;
+      const totalSold = allSlots.filter(s => s.sold).length;
+      document.getElementById('statActive').textContent = totalActive;
+      document.getElementById('statEmpty').textContent = 100 - totalSold;
+      document.getElementById('statProb').textContent = totalActive > 0
+        ? (100 / totalActive).toFixed(2).replace('.', ',') + '%'
+        : '0%';
+      document.getElementById('tabCount').textContent = totalActive;
+
+      const canonicalPool = JSON.stringify(activeTickets.map(t => ({ n: t.code, p: t.owner })));
+      currentPreHash = await sha256(canonicalPool);
+      document.getElementById('preHashDisplay').textContent = currentPreHash;
+
+      renderParticipantChips();
+      renderRanking();
+      renderTickets();
+      renderHistory();
+    }
+
+    function getCountsByParticipant() {
+      const counts = {};
+      for (const t of activeTickets) {
+        counts[t.owner] = (counts[t.owner] || 0) + 1;
+      }
+      return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    }
+
+    function renderParticipantChips() {
+      const container = document.getElementById('participantChips');
+      const entries = getCountsByParticipant();
+      let html = `<button class="p-chip ${selectedParticipant === 'ALL' ? 'active' : ''}" onclick="selectParticipant('ALL')">Todos (${activeTickets.length})</button>`;
+      for (const [name, count] of entries) {
+        const active = selectedParticipant === name ? 'active' : '';
+        html += `<button class="p-chip ${active}" onclick="selectParticipant('${name.replace(/'/g, "\\'")}')">${name} (${count})</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectParticipant(name) {
+      selectedParticipant = name;
+      renderParticipantChips();
+      renderTickets();
+    }
+
+    function renderRanking() {
+      const entries = getCountsByParticipant();
+      document.getElementById('participantCountBadge').textContent = `${entries.length} participantes`;
+      const total = activeTickets.length || 1;
+      const maxCount = entries.length ? entries[0][1] : 1;
+
+      document.getElementById('rankingList').innerHTML = entries.map(([name, count]) => {
+        const pct = ((count / total) * 100).toFixed(2).replace('.', ',');
+        const width = Math.round((count / maxCount) * 100);
+        return `
+          <div class="rank-row" onclick="selectParticipant('${name.replace(/'/g, "\\'")}')" style="cursor:pointer;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">${count} bilhete(s) • ${pct}%</div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${width}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTickets() {
+      const grid = document.getElementById('ticketsGrid');
+      const query = document.getElementById('searchInput').value.trim().toUpperCase();
+      grid.className = viewMode === 'map' ? 'tickets-grid map-mode' : 'tickets-grid';
+
+      let list = viewMode === 'map' ? allSlots : allSlots.filter(s => s.sold);
+
+      if (selectedParticipant !== 'ALL') {
+        const count = activeTickets.filter(t => t.owner === selectedParticipant).length;
+        const pct = activeTickets.length ? ((count / activeTickets.length) * 100).toFixed(2).replace('.', ',') : '0';
+        document.getElementById('filterInfo').textContent =
+          `Filtro: ${selectedParticipant} — ${count} cota(s) ativa(s) (${pct}% de chance)`;
+      } else {
+        document.getElementById('filterInfo').textContent =
+          viewMode === 'map'
+            ? 'Exibindo tabuleiro 01–100 (63 números vazios fora do sorteio)'
+            : 'Exibindo apenas os números vendidos e validados na urna';
+      }
+
+      grid.innerHTML = list.map(slot => {
+        const matchesSearch = !query || slot.code.includes(query) || slot.owner.includes(query);
+        const matchesFilter = selectedParticipant === 'ALL' || slot.owner === selectedParticipant;
+        if (viewMode === 'active' && (!matchesSearch || !matchesFilter)) return '';
+
+        const isWon = wonNumbers.has(slot.number);
+        const isDimmed = viewMode === 'map' && (!matchesSearch || !matchesFilter);
+        const classes = [
+          'ticket',
+          !slot.sold ? 'empty' : '',
+          isWon ? 'won' : '',
+          (selectedParticipant !== 'ALL' && slot.owner === selectedParticipant) ? 'highlight' : ''
+        ].join(' ');
+
+        return `
+          <div class="${classes}" style="${isDimmed ? 'opacity:0.22;' : ''}">
+            <div class="ticket-num">${slot.code}</div>
+            <div class="ticket-owner">${slot.sold ? slot.owner : 'VAZIO'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('tabActive').classList.toggle('active', mode === 'active');
+      document.getElementById('tabMap').classList.toggle('active', mode === 'map');
+      renderTickets();
+    }
+
+    async function startDraw() {
+      if (isDrawing) return;
+      if (activeTickets.length === 0) {
+        alert('Não há bilhetes disponíveis na urna para sortear.');
+        return;
+      }
+
+      isDrawing = true;
+      setDrawButtonsDisabled(true);
+      const visor = document.getElementById('visor');
+      const vStatus = document.getElementById('visorStatus');
+      const vNum = document.getElementById('visorNumber');
+      const vName = document.getElementById('visorName');
+      visor.classList.remove('winner');
+
+      if (useCountdown) {
+        for (let c = 3; c >= 1; c--) {
+          vStatus.textContent = 'CONTAGEM REGRESSIVA';
+          vNum.textContent = c;
+          vName.textContent = 'Preparando entropia criptográfica...';
+          playTone(440, 0.12, 'sine', 0.1);
+          if (navigator.vibrate) navigator.vibrate(40);
+          await sleep(650);
+        }
+      }
+
+      vStatus.textContent = 'EMBARALHANDO URNA AUDITADA...';
+      const steps = 26;
+      for (let i = 0; i < steps; i++) {
+        const rnd = activeTickets[Math.floor(Math.random() * activeTickets.length)];
+        vNum.textContent = rnd.code;
+        vName.textContent = rnd.owner;
+        playTone(280 + i * 16, 0.04, 'triangle', 0.06);
+        if (navigator.vibrate && i % 3 === 0) navigator.vibrate(20);
+        await sleep(35 + i * 4);
+      }
+
+      // Extração Oficial Criptográfica
+      const prize = document.getElementById('prizeInput').value.trim() || 'Prêmio Principal';
+      const drawResult = secureRandomIndex(activeTickets.length);
+      const winner = activeTickets[drawResult.index];
+      const timestampISO = new Date().toISOString();
+
+      const payloadToSign = JSON.stringify({
+        preHash: currentPreHash,
+        prize,
+        poolSize: activeTickets.length,
+        selectedIndex: drawResult.index,
+        rawUint32: drawResult.rawUint32,
+        winnerNumber: winner.code,
+        winnerName: winner.owner,
+        timestampISO
+      });
+
+      const finalHash = await sha256(payloadToSign);
+
+      lastAuditRecord = {
+        sistema: 'Sorteador Digital Auditável CSPRNG',
+        premio: prize,
+        numeroSorteado: winner.code,
+        ganhador: winner.owner,
+        totalBilhetesNaUrna: activeTickets.length,
+        indiceSorteado: drawResult.index,
+        valorBrutoUint32: drawResult.rawUint32,
+        dataHoraUTC: timestampISO,
+        sha256PreSorteio: currentPreHash,
+        sha256Final: finalHash
+      };
+
+      wonNumbers.add(winner.number);
+      history.unshift(lastAuditRecord);
+
+      vStatus.textContent = '🎉 BILHETE SORTEADO!';
+      vNum.textContent = winner.code;
+      vName.textContent = winner.owner;
+      visor.classList.add('winner');
+
+      playFanfare();
+      if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 240]);
+      launchConfetti();
+
+      await updateUI();
+      openWinnerModal(lastAuditRecord);
+
+      isDrawing = false;
+      setDrawButtonsDisabled(false);
+    }
+
+    function setDrawButtonsDisabled(state) {
+      document.getElementById('btnDrawDesktop').disabled = state;
+      document.getElementById('btnDrawMobile').disabled = state;
+    }
+
+    function openWinnerModal(rec) {
+      document.getElementById('mPrize').textContent = rec.premio;
+      document.getElementById('mNumber').textContent = rec.numeroSorteado;
+      document.getElementById('mWinner').textContent = rec.ganhador;
+      document.getElementById('mProofDetails').innerHTML = `
+        Data/Hora (UTC): ${rec.dataHoraUTC}<br/>
+        Urna: ${rec.totalBilhetesNaUrna} bilhetes • Índice: ${rec.indiceSorteado}<br/>
+        SHA-256 Final: ${rec.sha256Final}
+      `;
+      document.getElementById('winnerModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function removeCurrentTicket() {
+      if (!lastAuditRecord) return;
+      const num = parseInt(lastAuditRecord.numeroSorteado, 10);
+      activeTickets = activeTickets.filter(t => t.number !== num);
+      updateUI();
+      closeModal('winnerModal');
+    }
+
+    function renderHistory() {
+      document.getElementById('historyCountBadge').textContent = `${history.length} sorteado(s)`;
+      const el = document.getElementById('historyList');
+      if (!history.length) {
+        el.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);padding-top:10px;">Nenhum sorteio realizado ainda nesta sessão.</p>`;
+        return;
+      }
+      el.innerHTML = history.map((h, i) => `
+        <div class="rank-row">
+          <div>
+            <div style="font-weight:800;color:var(--success);">#${h.numeroSorteado} — ${h.ganhador}</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">${h.premio} • SHA: ${h.sha256Final.slice(0, 16)}...</div>
+          </div>
+          <button class="btn-chip" style="min-height:30px;font-size:0.7rem;" onclick='openWinnerModal(history[${i}])'>Ver</button>
+        </div>
+      `).join('');
+    }
+
+    function buildReceiptText(rec) {
+      return [
+        `🏆 *RESULTADO OFICIAL DO SORTEIO*`,
+        `🎁 *Prêmio:* ${rec.premio}`,
+        `🎟️ *Número Sorteado:* ${rec.numeroSorteado}`,
+        `🥳 *Ganhador(a):* ${rec.ganhador}`,
+        `📊 *Urna:* ${rec.totalBilhetesNaUrna} bilhetes vendidos`,
+        `🕒 *Horário (UTC):* ${rec.dataHoraUTC}`,
+        `🔐 *Auditoria SHA-256:* ${rec.sha256Final}`
+      ].join('\n');
+    }
+
+    async function shareWhatsApp() {
+      if (!lastAuditRecord) return;
+      const text = buildReceiptText(lastAuditRecord);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Resultado do Sorteio', text });
+          return;
+        } catch (_) {}
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyPreHash() {
+      navigator.clipboard.writeText(currentPreHash);
+      alert('Selo SHA-256 da urna copiado! Você pode colar no grupo antes de iniciar o sorteio.');
+    }
+
+    function copyAuditJSON() {
+      if (!lastAuditRecord) return;
+      navigator.clipboard.writeText(JSON.stringify(lastAuditRecord, null, 2));
+      alert('JSON completo de auditoria copiado!');
+    }
+
+    function downloadWinnerCard() {
+      if (!lastAuditRecord) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1080;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, '#070b14');
+      grad.addColorStop(1, '#132240');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(44, 44, 992, 992);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SORTEIO DIGITAL AUDITÁVEL', 540, 140);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 38px sans-serif';
+      ctx.fillText(lastAuditRecord.premio.toUpperCase(), 540, 220);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = '900 280px sans-serif';
+      ctx.fillText(lastAuditRecord.numeroSorteado, 540, 530);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 54px sans-serif';
+      ctx.fillText(lastAuditRecord.ganhador, 540, 650);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '26px monospace';
+      ctx.fillText(`UTC: ${lastAuditRecord.dataHoraUTC}`, 540, 770);
+      ctx.fillText(`SHA-256: ${lastAuditRecord.sha256Final.slice(0, 32)}...`, 540, 825);
+      ctx.fillText(`Urna: ${lastAuditRecord.totalBilhetesNaUrna} bilhetes validados`, 540, 880);
+
+      const link = document.createElement('a');
+      link.download = `ganhador-${lastAuditRecord.numeroSorteado}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function openVerifyModal() {
+      document.getElementById('verifyInput').value = lastAuditRecord ? JSON.stringify(lastAuditRecord, null, 2) : '';
+      document.getElementById('verifyResult').textContent = '';
+      document.getElementById('verifyModal').classList.add('open');
+    }
+
+    async function runVerification() {
+      const resEl = document.getElementById('verifyResult');
+      try {
+        const obj = JSON.parse(document.getElementById('verifyInput').value);
+        const recomputed = await sha256(JSON.stringify({
+          preHash: obj.sha256PreSorteio,
+          prize: obj.premio,
+          poolSize: obj.totalBilhetesNaUrna,
+          selectedIndex: obj.indiceSorteado,
+          rawUint32: obj.valorBrutoUint32,
+          winnerNumber: obj.numeroSorteado,
+          winnerName: obj.ganhador,
+          timestampISO: obj.dataHoraUTC
+        }));
+        if (recomputed === obj.sha256Final) {
+          resEl.style.color = 'var(--success)';
+          resEl.textContent = '✅ ASSINATURA AUTÊNTICA! O hash SHA-256 bate 100% com os dados do sorteio.';
+        } else {
+          resEl.style.color = 'var(--danger)';
+          resEl.textContent = '❌ ALERTA: O hash não corresponde aos dados informados.';
+        }
+      } catch (e) {
+        resEl.style.color = 'var(--warning)';
+        resEl.textContent = '⚠️ JSON inválido. Cole o texto completo gerado pelo botão Copiar JSON Auditoria.';
+      }
+    }
+
+    function openEditModal() {
+      document.getElementById('editInput').value = rawText;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function saveEditedList() {
+      rawText = document.getElementById('editInput').value;
+      wonNumbers.clear();
+      parseList(rawText);
+      updateUI();
+      closeModal('editModal');
+    }
+
+    function toggleCountdown() {
+      useCountdown = !useCountdown;
+      const btn = document.getElementById('btnCountdown');
+      btn.textContent = `⏱️ 3s: ${useCountdown ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', useCountdown);
+    }
+
+    function toggleSound() {
+      useSound = !useSound;
+      const btn = document.getElementById('btnSound');
+      btn.textContent = `🔊 Som: ${useSound ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', useSound);
+    }
+
+    function resetSession() {
+      if (!confirm('Deseja reiniciar a urna e limpar o histórico desta sessão?')) return;
+      wonNumbers.clear();
+      history = [];
+      lastAuditRecord = null;
+      selectedParticipant = 'ALL';
+      document.getElementById('visor').classList.remove('winner');
+      document.getElementById('visorStatus').textContent = 'URNA AUDITADA PRONTA';
+      document.getElementById('visorNumber').textContent = '--';
+      document.getElementById('visorName').textContent = 'Aguardando início do sorteio';
+      parseList(rawText);
+      updateUI();
+    }
+
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#38bdf8', '#10b981', '#f59e0b', '#818cf8', '#f43f5e'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 5 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 5,
+        vx: -2 + Math.random() * 4
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        }
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    parseList(rawText);
+    updateUI();
+    requestWakeLock();
+  </script>
+</body>
+</html>
