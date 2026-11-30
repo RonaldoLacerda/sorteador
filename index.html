@@ -826,15 +826,15 @@
 
         <div class="stats-grid">
           <div class="stat-pill">
-            <div class="stat-val" id="statActive">42</div>
+            <div class="stat-val" id="statActive">44</div>
             <div class="stat-lbl">Na Urna</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statEmpty">58</div>
+            <div class="stat-val" id="statEmpty">56</div>
             <div class="stat-lbl">Vazios Fora</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-val" id="statProb">2,38%</div>
+            <div class="stat-val" id="statProb">2,27%</div>
             <div class="stat-lbl">Chance / Cota</div>
           </div>
         </div>
@@ -855,7 +855,7 @@
         <details class="panel-acc" open>
           <summary>
             <span>📊 Ranking & Probabilidade por Pessoa</span>
-            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">16 pessoas</span>
+            <span id="participantCountBadge" style="color:var(--gold);font-size:0.78rem;">17 pessoas</span>
           </summary>
           <div class="acc-body" id="rankingList"></div>
         </details>
@@ -876,12 +876,12 @@
       <div class="section-head">
         <div class="section-title">🎟️ Conferência Transparente da Urna</div>
         <div class="tabs">
-          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">42</span>)</button>
+          <button class="tab-btn active" id="tabActive" onclick="setViewMode('active')">Apenas Urna (<span id="tabCount">44</span>)</button>
           <button class="tab-btn" id="tabMap" onclick="setViewMode('map')">Mapa 01–100</button>
         </div>
       </div>
 
-      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Lucas, Marta, 18)..." oninput="renderTickets()" />
+      <input id="searchInput" class="input-box" type="search" placeholder="Buscar por nome ou número (ex: Marcelo, 40, 41)..." oninput="renderTickets()" />
 
       <div class="participant-chips" id="participantChips"></div>
 
@@ -994,8 +994,8 @@
 37 - LARISSA
 38 - REGINA
 39 -
-40 -
-41 -
+40 - MARCELO
+41 - MARCELO
 42 - ADEMIR
 43 - TERESINHA
 44 - LUCAS
@@ -1057,6 +1057,7 @@
 100 - RONALDO`;
 
     const STORAGE_LIST_KEY = 'rifa_custom_list_v1';
+    const STORAGE_PHOTO_KEY = 'rifa_prize_photo_v1';
 
     function getInitialListText() {
       try {
@@ -1092,18 +1093,42 @@
       btn.textContent = liveMode ? '🎬 Sair Live' : '🎬 Modo Live';
     }
 
+    function applyPrizePhoto(src) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        prizePhotoImg = img;
+        document.getElementById('prizeThumb').innerHTML = `<img src="${src}" alt="Prêmio" />`;
+        if (lastAuditRecord) {
+          buildWinnerCardDataUrl(lastAuditRecord);
+          document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Arte do Ganhador" />`;
+        }
+      };
+      img.src = src;
+    }
+
     function loadSavedPrizePhoto() {
+      let hasLocalOverride = false;
       try {
-        const saved = localStorage.getItem('rifa_prize_photo_v1');
+        const saved = localStorage.getItem(STORAGE_PHOTO_KEY);
         if (saved) {
-          const img = new Image();
-          img.onload = () => {
-            prizePhotoImg = img;
-            document.getElementById('prizeThumb').innerHTML = `<img src="${saved}" alt="Prêmio" />`;
-          };
-          img.src = saved;
+          hasLocalOverride = true;
+          applyPrizePhoto(saved);
         }
       } catch (_) {}
+
+      if (!hasLocalOverride) {
+        const repoImg = new Image();
+        repoImg.onload = () => {
+          prizePhotoImg = repoImg;
+          document.getElementById('prizeThumb').innerHTML = `<img src="cesta.jpg" alt="Prêmio" />`;
+          if (lastAuditRecord) {
+            buildWinnerCardDataUrl(lastAuditRecord);
+            document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Arte do Ganhador" />`;
+          }
+        };
+        repoImg.src = 'cesta.jpg';
+      }
     }
 
     function handlePrizePhoto(event) {
@@ -1113,7 +1138,7 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 900;
+          const maxDim = 1080;
           let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -1122,19 +1147,9 @@
           const c = document.createElement('canvas');
           c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = c.toDataURL('image/jpeg', 0.85);
-
-          const finalImg = new Image();
-          finalImg.onload = () => {
-            prizePhotoImg = finalImg;
-            document.getElementById('prizeThumb').innerHTML = `<img src="${dataUrl}" alt="Prêmio" />`;
-            try { localStorage.setItem('rifa_prize_photo_v1', dataUrl); } catch (_) {}
-            if (lastAuditRecord) {
-              buildWinnerCardDataUrl(lastAuditRecord);
-              document.getElementById('cardPreviewWrap').innerHTML = `<img src="${lastGeneratedCardDataUrl}" alt="Cartão Ganhador" />`;
-            }
-          };
-          finalImg.src = dataUrl;
+          const dataUrl = c.toDataURL('image/jpeg', 0.88);
+          try { localStorage.setItem(STORAGE_PHOTO_KEY, dataUrl); } catch (_) {}
+          applyPrizePhoto(dataUrl);
         };
         img.src = e.target.result;
       };
@@ -1486,7 +1501,7 @@
       ctx.stroke();
       ctx.clip();
 
-      if (prizePhotoImg) {
+      if (prizePhotoImg && prizePhotoImg.width > 0 && prizePhotoImg.height > 0) {
         const scale = Math.max(boxW / prizePhotoImg.width, boxH / prizePhotoImg.height);
         const dw = prizePhotoImg.width * scale;
         const dh = prizePhotoImg.height * scale;
